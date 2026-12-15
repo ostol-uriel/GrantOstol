@@ -1,22 +1,23 @@
-# Grant Ostol — Portfolio
+# Grant Ostol — 3D Portfolio Atlas
 
-A responsive, single-page portfolio site built with HTML, CSS, and a small amount of JavaScript. Its bio, education, experience, project descriptions, skills, and recognition are based on Grant Ostol's resume. The landing view is a tilted, steampunk-inspired atlas: select a region to pan and zoom toward it, then read that section in the detail panel. It is ready to deploy as a static site on Vercel.
+A responsive React portfolio built with Vite, React Three Fiber, Drei, Three.js, and Tailwind CSS. The map uses procedural, low-poly extruded terrain, brass pin geometry, warm directional lighting, static dust motes, and a camera that moves only when a region is selected. The HUD menu gives keyboard and mobile visitors a direct route to every section.
 
-## Personalize before publishing
+## Run locally
 
-In `index.html`, replace these contact placeholders with your real details when you are ready to publish them:
+```bash
+npm install
+npm run dev
+```
 
-- `your-email@example.com`
-- `https://github.com/yourusername`
-- `https://www.linkedin.com/in/yourusername/`
-
-Project links currently point to the contact section because no public demo or repository URLs were supplied. Add the relevant project URLs if you want visitors to open the work directly.
+Create a production build with `npm run build`; Vite writes it to `dist/`.
 
 ## Deploy to Vercel
 
-1. Put this folder in a GitHub repository.
-2. In Vercel, choose **Add New → Project** and import that repository.
-3. Keep the framework preset as **Other** and leave the build command empty. No output directory is needed for this static site.
-4. Select **Deploy**. Vercel will serve `index.html` from the project root.
+Import the repository in Vercel. It detects Vite; use `npm run build` as the build command and `dist` as the output directory. No environment variables are required.
 
-You can also use the Vercel CLI from this folder with `vercel` and follow its prompts.
+## Personalize before publishing
+
+- Replace `your-email@example.com` with the contact address you want public.
+- Add the real project description and repository/demo links for OptionPricer-engine and Novagio compiler.
+- Add the ICSEC 2026 paper title, authors, and publication URL.
+- Review all section details and links before deployment.

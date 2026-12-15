@@ -1,0 +1,96 @@
+import { useCallback, useState } from 'react'
+import AtlasScene from './AtlasScene.jsx'
+
+const sections = [
+  {
+    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [7.2, 1.5],
+    title: 'A grounded beginning.', kicker: '01 / MANILA',
+    content: <>
+      <p className="panel-lead">I’m Grant Ostol, a Computer Science student specializing in Software Engineering at FEU Institute of Technology. I enjoy building reliable systems where data, product thinking, and clear interfaces meet.</p>
+      <div className="info-card"><span className="mini-label">EDUCATION · 2023–2027</span><h3>B.S. Computer Science</h3><p>FEU Institute of Technology<br/>Specialization in Software Engineering</p></div>
+      <p className="section-note">Relevant coursework: Data Structures & Algorithms, Database Management Systems, Software Engineering, Information Assurance & Security, Artificial Intelligence, Operating Systems, and Compiler Design.</p>
+    </>,
+  },
+  {
+    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-3.2, -0.6],
+    title: 'People make the work.', kicker: '02 / THE WORKSHOP',
+    content: <>
+      <p className="panel-lead">I work across architecture, front-end engineering, team coordination, and external partnerships.</p>
+      <div className="info-card"><span className="mini-label">2025–PRESENT · DEV FUNC: KODE PLAY</span><h3>Co-Founder, Lead Architect & Front-End Developer</h3><p>Co-founded a four-member CS engineering team building database modernization pipelines, FinTech platforms, and full-stack applications. Built React and TypeScript dashboards and human-in-the-loop workflows for pipeline telemetry and schema audits across datasets up to 50,000 rows.</p></div>
+      <div className="info-card"><span className="mini-label">SEP–NOV 2026 · FEU TECH CS EXPO</span><h3>Externals Documentation Head</h3><p>Supported sponsorship analysis, partner documentation, venue inquiries, and committee tracking logs.</p></div>
+      <div className="info-card"><span className="mini-label">AUG 2025–JAN 2026 · FEU TECH ACM</span><h3>Vice President for External Affairs</h3><p>Managed partnerships and software licenses, and coordinated the student chapter website rollout.</p></div>
+    </>,
+  },
+  {
+    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [4.4, -1.3],
+    title: 'Ideas made tangible.', kicker: '03 / EXPEDITIONS',
+    content: <div className="project-list">
+      <article className="info-card"><span className="mini-label">DATABASE MODERNIZATION · CS EXPO 2026</span><h3>G.R.A.S.Y.A.</h3><p>Event-driven PostgreSQL to MongoDB Atlas modernization using Kafka, Debezium CDC, and BLAKE3 Merkle tree verification. Designed the Merkle logic and a dashboard/HITL workflow for row-level integrity across datasets up to 50,000 rows.</p></article>
+      <article className="info-card"><span className="mini-label">QUANTITATIVE DEVELOPMENT</span><h3>OptionPricer-engine</h3><p>Project entry ready for your model, instrument coverage, and validation details.</p></article>
+      <article className="info-card"><span className="mini-label">COMPILER DESIGN</span><h3>Novagio compiler</h3><p>Project entry ready for the language, parsing approach, and implementation details.</p></article>
+      <article className="info-card"><span className="mini-label">PUBLISHED · CHROME WEB STORE</span><h3>Mayari</h3><p>Chrome extension integrating the Canvas REST API to sync courses, rank assignments, and provide browser reminders with local caching.</p></article>
+      <article className="info-card"><span className="mini-label">FINTECH · PHILIPPINE STARTUP CHALLENGE XI</span><h3>Tanglaw</h3><p>Led a three-member team designing a B2B MSME-to-lender matchmaking and CRM platform concept with auditable loan-status tracking.</p></article>
+      <article className="info-card"><span className="mini-label">AGRITECH · DESIGN THINKING SUMMIT</span><h3>Ginhawa</h3><p>Farmer-to-consumer marketplace concept with pricing tools, surplus redistribution, and crop-demand forecasting with Filipino dialect NLP support.</p></article>
+    </div>,
+  },
+  {
+    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-1.5, 2.5],
+    title: 'Tools for building.', kicker: '04 / THE INSTRUMENT ROOM',
+    content: <div className="stack-list">
+      <div className="stack-card"><span className="mini-label">BACKEND · DISTRIBUTED SYSTEMS</span><p>Python · Java · C++ · SQL · REST APIs · Apache Kafka · Debezium CDC · Event-Driven Architecture</p></div>
+      <div className="stack-card"><span className="mini-label">FULL-STACK</span><p>React · TypeScript · JavaScript · HTML/CSS · Tailwind CSS</p></div>
+      <div className="stack-card"><span className="mini-label">DATABASES · DATA INTEGRITY</span><p>PostgreSQL · MongoDB Atlas · Data Pipelines · BLAKE3 Merkle Trees · Data Reconciliation</p></div>
+      <div className="stack-card"><span className="mini-label">DEVOPS · DESIGN · APPLIED AI</span><p>Docker · Git/GitHub · Linux · Vercel · Hostinger VPS · Postman · Figma · PyTorch · Computer Vision</p></div>
+    </div>,
+  },
+  {
+    id: 'archive', nav: 'The Archive', label: 'THE ARCHIVE', position: [-7.4, 2.3],
+    title: 'Milestones kept.', kicker: '05 / THE ARCHIVE',
+    content: <div className="stack-list">
+      <div className="stack-card"><span className="mini-label">PUBLICATION</span><h3>ICSEC 2026</h3><p>Publication entry ready for the paper title, authors, and link.</p></div>
+      <div className="stack-card"><span className="mini-label">CERTIFICATION · 2026–2031</span><h3>PMI Project Management Ready™</h3><p>Project Management Institute</p></div>
+      <div className="stack-card"><span className="mini-label">CERTIFICATION · 2025–2030</span><h3>IT Specialist in Python</h3><p>Certiport</p></div>
+      <div className="stack-card"><span className="mini-label">NOV 2023</span><h3>2nd Place · Kode Kombat Hackathon</h3><p>FEU Tech ACM Student Chapter</p></div>
+      <div className="stack-card"><span className="mini-label">MAR 2024</span><h3>Featured Presenter · Ginhawa</h3><p>Design Thinking Summit · FEU Tech Innovation Center</p></div>
+      <div className="stack-card"><span className="mini-label">JUL 2026</span><h3>AMD Developer Hackathon: ACT II</h3><p>Co-developed a hybrid token-efficient LLM routing agent with Team Sinigang.</p></div>
+    </div>,
+  },
+]
+
+function ContentPanel({ section, onClose, visible }) {
+  if (!section) return null
+  return <aside className={`content-panel ${visible ? 'panel-visible' : ''}`} aria-labelledby="panel-title" aria-live="polite">
+    <div className="panel-header"><div><span className="panel-kicker">{section.kicker}</span><h2 id="panel-title">{section.title}</h2></div><button type="button" className="close-button" onClick={onClose} aria-label="Back to atlas overview">×</button></div>
+    <div className="panel-scroll">{section.content}</div>
+    <div className="panel-footer"><span><i /> GRANT OSTOL · MANILA</span><button type="button" onClick={onClose}>BACK TO OVERVIEW <b>↙</b></button></div>
+  </aside>
+}
+
+export default function App() {
+  const [selectedId, setSelectedId] = useState(null)
+  const [cameraSettled, setCameraSettled] = useState(true)
+  const selected = sections.find((section) => section.id === selectedId) ?? null
+  const selectSection = useCallback((id) => { setCameraSettled(false); setSelectedId(id) }, [])
+  const resetAtlas = useCallback(() => { setCameraSettled(false); setSelectedId(null) }, [])
+  const handleSettled = useCallback(() => setCameraSettled(true), [])
+
+  return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
+    <header className="hud-bar">
+      <a className="wordmark" href="#overview" onClick={(event) => { event.preventDefault(); resetAtlas() }} aria-label="Return to atlas overview"><span className="brand-seal">GO</span><span>GRANT OSTOL <small>· ATLAS</small></span></a>
+      <nav className="hud-nav" aria-label="Portfolio regions">
+        {sections.map((section, index) => <button key={section.id} type="button" onClick={() => selectSection(section.id)} aria-current={selectedId === section.id ? 'page' : undefined} className={`hud-link ${selectedId === section.id ? 'hud-link-active' : ''}`}><span>0{index + 1}</span>{section.nav}</button>)}
+      </nav>
+      <a className="contact-cta" href="mailto:your-email@example.com">CONTACT <span>↗</span></a>
+    </header>
+
+    <main id="overview" className="scene-wrap">
+      <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Select a brass marker or use the region menu to explore.</p></div>
+      <div className="map-frame">
+        <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onSettled={handleSettled} />
+        <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
+      </div>
+      <ContentPanel section={selected} visible={cameraSettled} onClose={resetAtlas} />
+      <div className="scene-footer"><span>DRAG-FREE EXPLORATION · SELECT A REGION</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
+    </main>
+  </div>
+}
