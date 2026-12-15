@@ -1,6 +1,6 @@
 # Grant Ostol — 3D Portfolio Atlas
 
-A responsive React portfolio built with Vite, React Three Fiber, Drei, Three.js, and Tailwind CSS. The map uses procedural, low-poly extruded terrain, brass pin geometry, warm directional lighting, static dust motes, and a camera that moves only when a region is selected. The HUD menu gives keyboard and mobile visitors a direct route to every section.
+A responsive React portfolio built with Vite, React Three Fiber, Drei, Three.js, and Tailwind CSS. The map uses procedural, low-poly extruded terrain, brass pin geometry, warm directional lighting, static dust motes, and a camera that moves when a region is selected. Visitors can click map areas or pins, drag to rotate, scroll to zoom, or use the larger HUD menu to jump to a section.
 
 ## Run locally
 

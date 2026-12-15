@@ -84,13 +84,13 @@ export default function App() {
     </header>
 
     <main id="overview" className="scene-wrap">
-      <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Select a brass marker or use the region menu to explore.</p></div>
+      <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Click a region, drag to rotate the atlas, or scroll to zoom.</p></div>
       <div className="map-frame">
         <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onSettled={handleSettled} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
       <ContentPanel section={selected} visible={cameraSettled} onClose={resetAtlas} />
-      <div className="scene-footer"><span>DRAG-FREE EXPLORATION · SELECT A REGION</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
+      <div className="scene-footer"><span>CLICK MAP TO EXPLORE · DRAG TO ROTATE · SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
     </main>
   </div>
 }
