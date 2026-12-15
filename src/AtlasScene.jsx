@@ -1,67 +1,3 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { ContactShadows, Line, RoundedBox } from '@react-three/drei'
-import * as THREE from 'three'
-
-const LAND = [
-  { name: 'Northreach', points: [[-10,-2.2],[-9.3,-3.8],[-7.7,-4.5],[-6.2,-4.1],[-5.4,-3.4],[-4.1,-3.5],[-3.2,-2.3],[-3.8,-1.2],[-2.6,-.2],[-3.4,.8],[-4.7,.9],[-5.2,1.8],[-6.2,2],[-6.8,.7],[-8.2,.1],[-9,-1.1]] },
-  { name: 'Southreach', points: [[-4.4,-.1],[-3.2,.2],[-2.7,1.3],[-3.1,2.3],[-2.5,3.1],[-3.2,4.2],[-3.8,5.1],[-4.6,4.3],[-4.4,3.2],[-5.2,2.4],[-4.8,1.5],[-5.3,.8]] },
-  { name: 'West Isles', points: [[-1.8,-2.2],[-1.2,-2.9],[-.3,-2.7],[.2,-2.1],[-.4,-1.6],[-1.3,-1.7]] },
-  { name: 'The Old World', points: [[-.8,-1.1],[.5,-2],[1.6,-1.7],[2.3,-.8],[2, .1],[2.7,1.3],[2.2,2.8],[1.4,3.5],[.8,2.9],[.4,1.7],[-.6,1.3],[-1, .2],[-1.7,-.3]] },
-  { name: 'Eastreach', points: [[1,-3.1],[2.4,-4.4],[4.1,-4.7],[5.8,-4.3],[7,-4.6],[8.7,-3.7],[9.8,-3.1],[9.1,-2.2],[8,-2.4],[7.1,-1.5],[6.2,-1.9],[5.2,-1.1],[4.4,-1.8],[3.2,-1.3],[2.4,-2],[1.4,-1.8]] },
-  { name: 'The Archipelago', points: [[6.2,-.2],[7.1,-.5],[7.6,.4],[7.1,1],[6.5,.8]] },
-  { name: 'South Isles', points: [[7.4,3],[8.8,2.7],[9.7,3.2],[9.3,4.1],[8,4.3],[7.2,3.8]] },
-]
-
-function makeLandGeometry(points) {
-  const shape = new THREE.Shape()
-  points.forEach(([x, z], index) => index ? shape.lineTo(x, -z) : shape.moveTo(x, -z))
-  shape.closePath()
-  return new THREE.ExtrudeGeometry(shape, { depth: 0.19, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.055, bevelThickness: 0.08, curveSegments: 1 })
-}
-
-function Landmass({ region }) {
-  const geometry = useMemo(() => makeLandGeometry(region.points), [region])
-  const contours = useMemo(() => {
-    const cx = region.points.reduce((sum, p) => sum + p[0], 0) / region.points.length
-    const cz = region.points.reduce((sum, p) => sum + p[1], 0) / region.points.length
-    return [0.78, 0.56].map((scale) => region.points.map(([x,z]) => [cx + (x-cx)*scale, 0.285, cz + (z-cz)*scale]))
-  }, [region])
-  useEffect(() => () => geometry.dispose(), [geometry])
-  return <group>
-    <mesh geometry={geometry} position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
-      <meshStandardMaterial color="#ded0aa" roughness={0.88} metalness={0.03} />
-    </mesh>
-    {contours.map((points, i) => <Line key={i} points={points} color="#ad9870" lineWidth={0.7} transparent opacity={0.68} />)}
-  </group>
-}
-
-function MapGrid() {
-  const lines = useMemo(() => {
-    const paths = []
-    for (let z = -5; z <= 5; z += 2) paths.push([[-10.8, 0.035, z], [10.8, 0.035, z]])
-    for (let x = -10; x <= 10; x += 3) paths.push([[x, 0.035, -5.7], [x, 0.035, 5.7]])
-    return paths
-  }, [])
-  return <>{lines.map((points, i) => <Line key={i} points={points} color="#8a7862" lineWidth={0.45} transparent opacity={0.2} />)}</>
-}
-
-function Routes() {
-  const routes = [
-    [[-7.1,-.1],[-4.2,-1.5],[0,-1.1],[4.7,-.3],[7.1,.4]],
-    [[-4.2,-1.5],[-2.8,1],[0.2,2.6],[4.1,2.3],[7.8,3.4]],
-    [[0,-1.1],[1.4,1.4],[4.7,-.3],[7.1,.4]],
-  ]
-  return <>{routes.map((route, i) => <Line key={i} points={route.map(([x,z]) => [x, 0.31, z])} color="#9b7657" lineWidth={1} dashed dashSize={0.12} gapSize={0.11} transparent opacity={0.76} />)}</>
-}
-
-function Compass() {
-  return <group position={[-9.6, 0.42, 4.8]}>
-    <mesh rotation={[-Math.PI/2, 0, 0]}><circleGeometry args={[0.72, 12]} /><meshStandardMaterial color="#443641" metalness={0.35} roughness={0.56} /></mesh>
-    <mesh position={[0, 0.06, 0]}><coneGeometry args={[0.19, 0.65, 4]} /><meshStandardMaterial color="#c7a66c" metalness={0.68} roughness={0.3} /></mesh>
-    <mesh position={[0, 0.065, 0]} rotation={[0, Math.PI/4, 0]}><coneGeometry args={[0.14, 0.52, 4]} /><meshStandardMaterial color="#74908a" metalness={0.45} roughness={0.4} /></mesh>
-    <mesh position={[0, 0.12, 0]}><sphereGeometry args={[0.12, 10, 8]} /><meshStandardMaterial color="#ead9ad" metalness={0.7} roughness={0.24} /></mesh>
-  </group>
 }
 
 function Dust() {
@@ -82,12 +18,38 @@ function Dust() {
 
 function BrassPin({ section, selected, onSelect }) {
   const [x, z] = section.position
-  const group = useRef()
-  return <group ref={group} position={[x, 0.42, z]} onClick={(event) => { event.stopPropagation(); onSelect(section.id) }} onPointerOver={(event) => { event.stopPropagation(); document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = 'auto' }}>
+  const orb = useRef()
+  const glow = useRef()
+  const { invalidate } = useThree()
+
+  useEffect(() => invalidate(), [selected, invalidate])
+
+  useFrame((_, delta) => {
+    if (!orb.current) return
+
+    const targetScale = selected ? 1.28 : 1
+    const scale = THREE.MathUtils.damp(orb.current.scale.x, targetScale, 10, delta)
+    orb.current.scale.setScalar(scale)
+
+    if (glow.current) {
+      glow.current.emissiveIntensity = THREE.MathUtils.damp(
+        glow.current.emissiveIntensity,
+        selected ? 0.75 : 0.13,
+        8,
+        delta,
+      )
+    }
+
+    if (Math.abs(scale - targetScale) > 0.003) invalidate()
+  })
+
+  return <group position={[x, 0.42, z]} onClick={(event) => { event.stopPropagation(); onSelect(section.id) }} onPointerOver={(event) => { event.stopPropagation(); document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = 'auto' }}>
     <mesh position={[0, -0.21, 0]} castShadow><cylinderGeometry args={[0.045, 0.13, 0.48, 8]} /><meshStandardMaterial color="#a97842" metalness={0.8} roughness={0.28} /></mesh>
-    <mesh position={[0, 0.12, 0]} castShadow><sphereGeometry args={[selected ? 0.23 : 0.18, 12, 10]} /><meshStandardMaterial color={selected ? '#f0d390' : '#c59b5d'} metalness={0.85} roughness={0.23} emissive="#664224" emissiveIntensity={selected ? 0.46 : 0.13} /></mesh>
-    <mesh position={[0, 0.12, 0]} rotation={[Math.PI/2, 0, 0]}><torusGeometry args={[selected ? 0.31 : 0.25, 0.026, 6, 16]} /><meshStandardMaterial color="#e0c58c" metalness={0.8} roughness={0.27} /></mesh>
-    <mesh position={[0, 0.12, 0]}><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#f4e6c7" emissive="#b99052" emissiveIntensity={0.5} /></mesh>
+    <group ref={orb} position={[0, 0.12, 0]}>
+      <mesh castShadow><sphereGeometry args={[0.18, 12, 10]} /><meshStandardMaterial ref={glow} color={selected ? '#f0d390' : '#c59b5d'} metalness={0.85} roughness={0.23} emissive="#664224" emissiveIntensity={0.13} /></mesh>
+      <mesh rotation={[Math.PI/2, 0, 0]}><torusGeometry args={[0.25, 0.026, 6, 16]} /><meshStandardMaterial color="#e0c58c" metalness={0.8} roughness={0.27} /></mesh>
+      <mesh><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#f4e6c7" emissive="#b99052" emissiveIntensity={0.5} /></mesh>
+    </group>
   </group>
 }
 
