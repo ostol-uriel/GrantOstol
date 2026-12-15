@@ -1,6 +1,6 @@
 # Grant Ostol — Portfolio
 
-A responsive, single-page portfolio site built with HTML, CSS, and a small amount of JavaScript. Its bio, education, experience, project descriptions, skills, and recognition are based on Grant Ostol's resume. It is ready to deploy as a static site on Vercel.
+A responsive, single-page portfolio site built with HTML, CSS, and a small amount of JavaScript. Its bio, education, experience, project descriptions, skills, and recognition are based on Grant Ostol's resume. The landing view is an interactive neuron map: select a node to pan and zoom toward it, then read that section in the detail panel. It is ready to deploy as a static site on Vercel.
 
 ## Personalize before publishing
 
