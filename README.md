@@ -1,46 +1,22 @@
-# Grant Gabriell R. Ostol
+# Grant Ostol — Portfolio
 
-Computer Science student specializing in **Software Engineering** at FEU Institute of Technology, with a focus on backend architecture, distributed data streaming, database modernization, and quantitative development.
+A responsive, single-page portfolio site built with HTML, CSS, and a small amount of JavaScript. Its bio, education, experience, project descriptions, skills, and recognition are based on Grant Ostol's resume. It is ready to deploy as a static site on Vercel.
 
-## Featured Projects
+## Personalize before publishing
 
-### **G.R.A.S.Y.A.** *(Gradual Reconciliation and Scalable Yield Architecture)*
-- **Role:** Co-Founder & System Architect
-- **Overview:** A zero-downtime PostgreSQL-to-MongoDB Atlas database modernization framework utilizing the trickle-down migration method and cryptographic data verification.
-- **Tech Stack:** Debezium CDC, Apache Kafka, Adaptive Sparse Merkle Trees, React, Electron, Python
-- **Recognition:** Passed double-blind peer review at the **30th International Computer Science and Engineering Conference (ICSEC 2026)**.
+In `index.html`, replace these contact placeholders with your real details when you are ready to publish them:
 
-### **OptionPricer Engine**
-- **Overview:** A quantitative finance tool designed for options pricing and financial modeling.
-- **Tech Stack:** Python, Web Deployment (Vercel)
+- `your-email@example.com`
+- `https://github.com/yourusername`
+- `https://www.linkedin.com/in/yourusername/`
 
-### **Hybrid Tokenization & Monitoring System**
-- **Overview:** A tokenization routing architecture paired with a real-time token monitoring user interface.
+Project links currently point to the contact section because no public demo or repository URLs were supplied. Add the relevant project URLs if you want visitors to open the work directly.
 
-### **Novagio Compiler Front-End**
-- **Overview:** A custom Dungeons & Dragons-themed programming language compiler front-end implementing lexical, syntax, and semantic analysis with support for mixed-fraction data types.
-- **Tech Stack:** Python
+## Deploy to Vercel
 
----
+1. Put this folder in a GitHub repository.
+2. In Vercel, choose **Add New → Project** and import that repository.
+3. Keep the framework preset as **Other** and leave the build command empty. No output directory is needed for this static site.
+4. Select **Deploy**. Vercel will serve `index.html` from the project root.
 
-## Technical Skills
-
-- **Languages:** Python, C++, Java, JavaScript, TypeScript, SQL
-- **Frontend & Desktop:** React, Next.js, Electron, HTML5, CSS3
-- **Databases & Streaming:** PostgreSQL, Oracle SQL, MSSQL, MongoDB, Apache Kafka, Debezium
-- **Tools & Deployment:** Docker, Git, GitHub, Vercel, MATLAB
-
----
-
-## Leadership & Certifications
-
-- **Externals Sub-Committee Head & Documentation Head** — FEU Tech Annual Computer Science Expo 2026 & Dev Day
-- **Former Vice President for External Affairs** — FEU Tech ACM Student Chapter
-- **Credentials:** PMI Project Management Ready, Python Certification, MATLAB Onramp
-
----
-
-## Connect
-
-- **GitHub:** [github.com/ostol-uriel](https://github.com/ostol-uriel)
-- **Portfolio:** [dev-func-kode-play.vercel.app](https://dev-func-kode-play.vercel.app)
+You can also use the Vercel CLI from this folder with `vercel` and follow its prompts.
