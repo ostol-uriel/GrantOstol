@@ -4,13 +4,12 @@ import { ContactShadows, Html, Line, OrbitControls, RoundedBox } from '@react-th
 import * as THREE from 'three'
 
 const LAND = [
-  { name: 'Northreach', points: [[-10,-2.2],[-9.3,-3.8],[-7.7,-4.5],[-6.2,-4.1],[-5.4,-3.4],[-4.1,-3.5],[-3.2,-2.3],[-3.8,-1.2],[-2.6,-.2],[-3.4,.8],[-4.7,.9],[-5.2,1.8],[-6.2,2],[-6.8,.7],[-8.2,.1],[-9,-1.1]] },
-  { name: 'Southreach', points: [[-4.4,-.1],[-3.2,.2],[-2.7,1.3],[-3.1,2.3],[-2.5,3.1],[-3.2,4.2],[-3.8,5.1],[-4.6,4.3],[-4.4,3.2],[-5.2,2.4],[-4.8,1.5],[-5.3,.8]] },
-  { name: 'West Isles', points: [[-1.8,-2.2],[-1.2,-2.9],[-.3,-2.7],[.2,-2.1],[-.4,-1.6],[-1.3,-1.7]] },
-  { name: 'The Old World', points: [[-.8,-1.1],[.5,-2],[1.6,-1.7],[2.3,-.8],[2, .1],[2.7,1.3],[2.2,2.8],[1.4,3.5],[.8,2.9],[.4,1.7],[-.6,1.3],[-1, .2],[-1.7,-.3]] },
-  { name: 'Eastreach', points: [[1,-3.1],[2.4,-4.4],[4.1,-4.7],[5.8,-4.3],[7,-4.6],[8.7,-3.7],[9.8,-3.1],[9.1,-2.2],[8,-2.4],[7.1,-1.5],[6.2,-1.9],[5.2,-1.1],[4.4,-1.8],[3.2,-1.3],[2.4,-2],[1.4,-1.8]] },
-  { name: 'The Archipelago', points: [[6.2,-.2],[7.1,-.5],[7.6,.4],[7.1,1],[6.5,.8]] },
-  { name: 'South Isles', points: [[7.4,3],[8.8,2.7],[9.7,3.2],[9.3,4.1],[8,4.3],[7.2,3.8]] },
+  { name: 'Archive', sectionId: 'archive', color: '#c9b28b', contourColor: '#8d795a', points: [[-10,.4],[-9.3,-1],[-7.7,-1.5],[-6.2,-.9],[-5.6,.4],[-6.3,1.8],[-7.8,2.2],[-9.3,1.6]] },
+  { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-4.6,3.2],[-3.3,2.8],[-2.1,3.5],[-1.7,4.6],[-2.6,5.4],[-4,5.2],[-4.8,4.3]] },
+  { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-5.2,-3.2],[-4,-4],[-2.6,-3.7],[-1.8,-2.7],[-2.1,-1.5],[-3.5,-1.2],[-4.8,-1.8]] },
+  { name: 'Expeditions', sectionId: 'expeditions', color: '#92aaa1', contourColor: '#5d756d', points: [[2.5,-4.2],[4,-4.7],[5.8,-4.5],[7.5,-3.7],[9,-2.5],[8.7,-1.4],[7.2,-1],[5.7,-1.4],[4.3,-1.1],[3.1,-2.2]] },
+  { name: 'Manila', sectionId: 'manila', color: '#c6a083', contourColor: '#80644f', points: [[-1.4,-1],[-.3,-1.5],[1.1,-1.1],[1.7,.1],[1,.9],[-.3,1.2],[-1.4,.6]] },
+  { name: 'The Signal Tower', sectionId: 'signal-tower', color: '#9a91b7', contourColor: '#655d7d', points: [[6.2,2.2],[7.2,1.8],[8.4,2.2],[9.1,3.2],[8.7,4.2],[7.5,4.6],[6.4,4],[6.1,3]] },
 ]
 
 function makeLandGeometry(points) {
@@ -27,7 +26,7 @@ function makeLandGeometry(points) {
   return new THREE.ExtrudeGeometry(shape, { depth: 0.19, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.055, bevelThickness: 0.08, curveSegments: 3 })
 }
 
-function Landmass({ region, onMapSelect }) {
+function Landmass({ region, selected, onMapSelect }) {
   const geometry = useMemo(() => makeLandGeometry(region.points), [region])
   const contours = useMemo(() => {
     const cx = region.points.reduce((sum, p) => sum + p[0], 0) / region.points.length
@@ -37,9 +36,15 @@ function Landmass({ region, onMapSelect }) {
   useEffect(() => () => geometry.dispose(), [geometry])
   return <group>
     <mesh geometry={geometry} position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow onClick={onMapSelect}>
-      <meshStandardMaterial color="#ded0aa" roughness={0.88} metalness={0.03} />
+      <meshStandardMaterial
+        color={selected ? '#e5c783' : region.color}
+        emissive={selected ? '#8b6335' : '#000000'}
+        emissiveIntensity={selected ? 0.48 : 0}
+        roughness={0.88}
+        metalness={0.03}
+      />
     </mesh>
-    {contours.map((points, i) => <Line key={i} points={points} color="#ad9870" lineWidth={0.7} transparent opacity={0.68} />)}
+    {contours.map((points, i) => <Line key={i} points={points} color={selected ? '#f0d590' : region.contourColor} lineWidth={selected ? 1.1 : 0.7} transparent opacity={selected ? 0.92 : 0.68} />)}
   </group>
 }
 
@@ -55,11 +60,23 @@ function MapGrid() {
 
 function Routes() {
   const routes = [
-    [[-7.1,-.1],[-4.2,-1.5],[0,-1.1],[4.7,-.3],[7.1,.4]],
-    [[-4.2,-1.5],[-2.8,1],[0.2,2.6],[4.1,2.3],[7.8,3.4]],
-    [[0,-1.1],[1.4,1.4],[4.7,-.3],[7.1,.4]],
+    [[-7.4,2.3],[-5.8,3.1],[-2.8,4.2]],
+    [[-2.8,4.2],[-1.5,2.5],[0,0]],
+    [[0,0],[-1.5,-.8],[-3.2,-1.8]],
+    [[0,0],[2.2,-1],[5.2,-2.3]],
+    [[0,0],[2.8,1.2],[5.1,2.2],[7.4,3.2]],
   ]
-  return <>{routes.map((route, i) => <Line key={i} points={route.map(([x,z]) => [x, 0.31, z])} color="#9b7657" lineWidth={1} dashed dashSize={0.12} gapSize={0.11} transparent opacity={0.76} />)}</>
+  const trailPoints = routes.map((route) => {
+    const curve = new THREE.CatmullRomCurve3(
+      route.map(([x, z]) => new THREE.Vector3(x, 0.31, z)),
+      false,
+      'catmullrom',
+      0.35,
+    )
+    return curve.getPoints(32)
+  })
+
+  return <>{trailPoints.map((points, i) => <Line key={i} points={points} color="#9b7657" lineWidth={1.1} transparent opacity={0.72} />)}</>
 }
 
 function Compass() {
@@ -121,20 +138,21 @@ function BrassPin({ section, selected, onSelect }) {
       <mesh rotation={[Math.PI/2, 0, 0]}><torusGeometry args={[0.25, 0.026, 6, 16]} /><meshStandardMaterial color="#e0c58c" metalness={0.8} roughness={0.27} /></mesh>
       <mesh><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#f4e6c7" emissive="#b99052" emissiveIntensity={0.5} /></mesh>
     </group>
-    <Html position={[0, 0.72, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
+    <Html position={[0, section.id === 'manila' ? 1.05 : 0.72, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
       <button
         type="button"
-        className={`map-pin-label ${selected ? 'map-pin-label-active' : ''}`}
+        className={`map-pin-label ${section.id === 'manila' ? 'map-pin-label-home' : ''} ${selected ? 'map-pin-label-active' : ''}`}
         aria-label={`Open ${section.nav}`}
         onClick={(event) => { event.stopPropagation(); onSelect(section.id) }}
       >
-        <span aria-hidden="true">✦</span>{section.nav}
+        <span aria-hidden="true">{section.id === 'manila' ? '01' : '✦'}</span>
+        {section.nav}
       </button>
     </Html>
   </group>
 }
 
-function CameraRig({ selected, onSettled, controlsRef }) {
+function CameraRig({ selected, controlsRef }) {
   const { camera, invalidate, size } = useThree()
   const lookAt = useRef(new THREE.Vector3(0, 0, 0))
   const settledKey = useRef(null)
@@ -170,13 +188,13 @@ function CameraRig({ selected, onSettled, controlsRef }) {
     if (done) {
       camera.position.copy(goalPosition)
       lookAt.current.copy(goalTarget)
-      if (settledKey.current !== key) { settledKey.current = key; onSettled(key) }
+      if (settledKey.current !== key) settledKey.current = key
     } else invalidate()
   })
   return null
 }
 
-function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, cameraRef }) {
+function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
   const { camera } = useThree()
 
   useEffect(() => {
@@ -187,6 +205,7 @@ function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, came
   }, [camera, cameraRef])
 
   const selectClosestRegion = (event) => {
+    event.stopPropagation()
     const clicked = event.point
     const closest = sections.reduce((best, section) => {
       const [x, z] = section.position
@@ -204,7 +223,7 @@ function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, came
     <hemisphereLight args={['#f0dfc0', '#322733', 1.0]} />
     <directionalLight castShadow position={[-7, 14, 8]} intensity={2.4} color="#ffe4b6" shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={12} shadow-camera-bottom={-12} />
     <pointLight position={[8, 6, -3]} intensity={1.2} color="#7da39b" distance={24} />
-    <CameraRig selected={selected} onSettled={onSettled} controlsRef={controlsRef} />
+    <CameraRig selected={selected} controlsRef={controlsRef} />
     <OrbitControls
       ref={controlsRef}
       makeDefault
@@ -222,7 +241,7 @@ function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, came
       <RoundedBox args={[23.2, 0.58, 13.7]} radius={0.28} smoothness={2} position={[0, -0.12, 0]} castShadow receiveShadow><meshStandardMaterial color="#3c3038" metalness={0.48} roughness={0.4} /></RoundedBox>
       <mesh position={[0, 0.185, 0]} rotation={[-Math.PI/2, 0, 0]} receiveShadow onClick={selectClosestRegion}><planeGeometry args={[22.65, 13.15]} /><meshStandardMaterial color="#5d4b49" metalness={0.13} roughness={0.82} /></mesh>
       <MapGrid />
-      {LAND.map((region) => <Landmass key={region.name} region={region} onMapSelect={selectClosestRegion} />)}
+      {LAND.map((region) => <Landmass key={region.name} region={region} selected={selected?.id === region.sectionId} onMapSelect={selectClosestRegion} />)}
       <Routes />
       <Compass />
       {sections.map((section) => <BrassPin key={section.id} section={section} selected={selected?.id === section.id} onSelect={onSelect} />)}
@@ -232,7 +251,7 @@ function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, came
   </>
 }
 
-export default function AtlasScene({ sections, selected, onSelect, onSettled }) {
+export default function AtlasScene({ sections, selected, onSelect, onReset }) {
   const controlsRef = useRef()
   const cameraRef = useRef()
   const canvasRef = useRef()
@@ -243,10 +262,17 @@ export default function AtlasScene({ sections, selected, onSelect, onSettled }) 
 
       const controls = controlsRef.current
       const camera = cameraRef.current
-      if (!controls?.enabled || !camera) return
+      if (!camera) return
+
+      if (selected && event.deltaY > 0) {
+        onReset()
+        return
+      }
+
+      if (!controls?.enabled) return
 
       const offset = camera.position.clone().sub(controls.target)
-      const delta = THREE.MathUtils.clamp(-event.deltaY, -80, 80)
+      const delta = THREE.MathUtils.clamp(event.deltaY, -80, 80)
       const distance = THREE.MathUtils.clamp(
         offset.length() * Math.exp(delta * 0.0025),
         controls.minDistance,
@@ -260,7 +286,7 @@ export default function AtlasScene({ sections, selected, onSelect, onSettled }) 
     const canvas = canvasRef.current
     canvas?.addEventListener('wheel', handleWheel, { passive: false })
     return () => canvas?.removeEventListener('wheel', handleWheel)
-  }, [])
+  }, [onReset, selected])
 
   return <Canvas
     ref={canvasRef}
@@ -275,7 +301,6 @@ export default function AtlasScene({ sections, selected, onSelect, onSettled }) 
       sections={sections}
       selected={selected}
       onSelect={onSelect}
-      onSettled={onSettled}
       controlsRef={controlsRef}
       cameraRef={cameraRef}
     />

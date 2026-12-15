@@ -3,16 +3,17 @@ import AtlasScene from './AtlasScene.jsx'
 
 const sections = [
   {
-    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [7.2, 1.5],
+    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [0, 0],
     title: 'A grounded beginning.', kicker: '01 / MANILA',
     content: <>
       <p className="panel-lead">I’m Grant Ostol, a Computer Science student specializing in Software Engineering at FEU Institute of Technology. I enjoy building reliable systems where data, product thinking, and clear interfaces meet.</p>
       <div className="info-card"><span className="mini-label">EDUCATION · 2023–2027</span><h3>B.S. Computer Science</h3><p>FEU Institute of Technology<br/>Specialization in Software Engineering</p></div>
+      <div className="stack-card"><span className="mini-label">CORE STACK</span><p>React · TypeScript · JavaScript · Python · Java · C++ · SQL · Git/GitHub · Linux</p></div>
       <p className="section-note">Relevant coursework: Data Structures & Algorithms, Database Management Systems, Software Engineering, Information Assurance & Security, Artificial Intelligence, Operating Systems, and Compiler Design.</p>
     </>,
   },
   {
-    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-3.2, -0.6],
+    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-2.8, 4.2],
     title: 'People make the work.', kicker: '02 / THE WORKSHOP',
     content: <>
       <p className="panel-lead">I work across architecture, front-end engineering, team coordination, and external partnerships.</p>
@@ -22,7 +23,7 @@ const sections = [
     </>,
   },
   {
-    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [4.4, -1.3],
+    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [5.2, -2.3],
     title: 'Ideas made tangible.', kicker: '03 / EXPEDITIONS',
     content: <div className="project-list">
       <article className="info-card"><span className="mini-label">DATABASE MODERNIZATION · CS EXPO 2026</span><h3>G.R.A.S.Y.A.</h3><p>Event-driven PostgreSQL to MongoDB Atlas modernization using Kafka, Debezium CDC, and BLAKE3 Merkle tree verification. Designed the Merkle logic and a dashboard/HITL workflow for row-level integrity across datasets up to 50,000 rows.</p></article>
@@ -34,7 +35,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-1.5, 2.5],
+    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-3.2, -1.8],
     title: 'Tools for building.', kicker: '04 / THE INSTRUMENT ROOM',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">BACKEND · DISTRIBUTED SYSTEMS</span><p>Python · Java · C++ · SQL · REST APIs · Apache Kafka · Debezium CDC · Event-Driven Architecture</p></div>
@@ -55,6 +56,22 @@ const sections = [
       <div className="stack-card"><span className="mini-label">JUL 2026</span><h3>AMD Developer Hackathon: ACT II</h3><p>Co-developed a hybrid token-efficient LLM routing agent with Team Sinigang.</p></div>
     </div>,
   },
+  {
+    id: 'signal-tower', nav: 'The Signal Tower', label: 'THE SIGNAL TOWER', position: [7.4, 3.2],
+    title: 'Let’s stay connected.', kicker: '06 / THE SIGNAL TOWER',
+    content: <div className="stack-list">
+      <p className="panel-lead">I’m open to conversations about software engineering, data systems, and collaborative projects.</p>
+      <div className="stack-card">
+        <span className="mini-label">CONTACT CHANNELS</span>
+        <div className="contact-links">
+          <a href="mailto:your-email@example.com" aria-label="Email placeholder">Email <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/your-username" target="_blank" rel="noreferrer" aria-label="GitHub profile placeholder">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noreferrer" aria-label="LinkedIn profile placeholder">LinkedIn <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p className="section-note">These links are placeholders and can be replaced with your real contact details before publishing.</p>
+    </div>,
+  },
 ]
 
 function ContentPanel({ section, onClose, visible }) {
@@ -68,11 +85,9 @@ function ContentPanel({ section, onClose, visible }) {
 
 export default function App() {
   const [selectedId, setSelectedId] = useState(null)
-  const [cameraSettled, setCameraSettled] = useState(true)
   const selected = sections.find((section) => section.id === selectedId) ?? null
-  const selectSection = useCallback((id) => { setCameraSettled(false); setSelectedId(id) }, [])
-  const resetAtlas = useCallback(() => { setCameraSettled(false); setSelectedId(null) }, [])
-  const handleSettled = useCallback(() => setCameraSettled(true), [])
+  const selectSection = useCallback((id) => setSelectedId(id), [])
+  const resetAtlas = useCallback(() => setSelectedId(null), [])
 
   return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
     <header className="hud-bar">
@@ -86,10 +101,10 @@ export default function App() {
     <main id="overview" className="scene-wrap">
       <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Click a region, drag to rotate the atlas, or scroll to zoom.</p></div>
       <div className="map-frame">
-        <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onSettled={handleSettled} />
+        <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onReset={resetAtlas} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
-      <ContentPanel section={selected} visible={cameraSettled} onClose={resetAtlas} />
+      <ContentPanel section={selected} visible={Boolean(selected)} onClose={resetAtlas} />
       <div className="scene-footer"><span>CLICK MAP TO EXPLORE · DRAG TO ROTATE · SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
     </main>
   </div>
