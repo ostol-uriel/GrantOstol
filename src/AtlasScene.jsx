@@ -157,7 +157,8 @@ function CameraRig({ selected, onSettled, controlsRef }) {
     if (settledKey.current === key) return
 
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    const ease = reduced ? 1 : 1 - Math.exp(-4.8 * delta)
+    const elapsed = Math.min(delta, 0.05)
+    const ease = reduced ? 1 : 1 - Math.exp(-4.8 * elapsed)
     camera.position.lerp(goalPosition, ease)
     lookAt.current.lerp(goalTarget, ease)
     camera.lookAt(lookAt.current)
@@ -175,8 +176,15 @@ function CameraRig({ selected, onSettled, controlsRef }) {
   return null
 }
 
-function AtlasWorld({ sections, selected, onSelect, onSettled }) {
-  const controlsRef = useRef()
+function AtlasWorld({ sections, selected, onSelect, onSettled, controlsRef, cameraRef }) {
+  const { camera } = useThree()
+
+  useEffect(() => {
+    cameraRef.current = camera
+    return () => {
+      cameraRef.current = null
+    }
+  }, [camera, cameraRef])
 
   const selectClosestRegion = (event) => {
     const clicked = event.point
@@ -204,7 +212,7 @@ function AtlasWorld({ sections, selected, onSelect, onSettled }) {
       enableDamping
       dampingFactor={0.08}
       enablePan
-      enableZoom
+      enableZoom={false}
       minDistance={11}
       maxDistance={46}
       minPolarAngle={0.35}
@@ -225,7 +233,51 @@ function AtlasWorld({ sections, selected, onSelect, onSettled }) {
 }
 
 export default function AtlasScene({ sections, selected, onSelect, onSettled }) {
-  return <Canvas className="atlas-canvas" frameloop="demand" dpr={[1, 1.5]} shadows camera={{ position: [0, 15, 21], fov: 38, near: 0.1, far: 90 }} gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }} fallback={<div className="canvas-fallback">The atlas needs WebGL. Use the section menu to explore the portfolio.</div>}>
-    <AtlasWorld sections={sections} selected={selected} onSelect={onSelect} onSettled={onSettled} />
+  const controlsRef = useRef()
+  const cameraRef = useRef()
+  const canvasRef = useRef()
+
+  useEffect(() => {
+    const handleWheel = (event) => {
+      event.preventDefault()
+
+      const controls = controlsRef.current
+      const camera = cameraRef.current
+      if (!controls?.enabled || !camera) return
+
+      const offset = camera.position.clone().sub(controls.target)
+      const delta = THREE.MathUtils.clamp(-event.deltaY, -80, 80)
+      const distance = THREE.MathUtils.clamp(
+        offset.length() * Math.exp(delta * 0.0025),
+        controls.minDistance,
+        controls.maxDistance,
+      )
+
+      camera.position.copy(controls.target).add(offset.setLength(distance))
+      controls.update()
+    }
+
+    const canvas = canvasRef.current
+    canvas?.addEventListener('wheel', handleWheel, { passive: false })
+    return () => canvas?.removeEventListener('wheel', handleWheel)
+  }, [])
+
+  return <Canvas
+    ref={canvasRef}
+    className="atlas-canvas"
+    dpr={[1, 1.5]}
+    shadows
+    camera={{ position: [0, 15, 21], fov: 38, near: 0.1, far: 90 }}
+    gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
+    fallback={<div className="canvas-fallback">The atlas needs WebGL. Use the section menu to explore the portfolio.</div>}
+  >
+    <AtlasWorld
+      sections={sections}
+      selected={selected}
+      onSelect={onSelect}
+      onSettled={onSettled}
+      controlsRef={controlsRef}
+      cameraRef={cameraRef}
+    />
   </Canvas>
 }
