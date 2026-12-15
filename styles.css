@@ -10,4 +10,51 @@
 @media(max-width:650px){body{overflow:auto}.topbar{height:64px;padding-inline:16px}.brand{font-size:8px}.topbar-meta{gap:0}.availability{display:none}.contact-link{padding:9px;font-size:7px}.portfolio{height:100svh;min-height:660px;padding:96px 12px 60px}.intro h1{font-size:clamp(37px,10vw,50px)}.intro>p:last-child{max-width:310px;margin:10px auto 0;font-size:10px;line-height:1.7}.map-stage{min-height:430px;margin-top:7px}.network{height:100%}.node-profile{--x:16%!important;--y:23%!important}.node-experience{--x:84%!important;--y:23%!important}.node-projects{--x:84%!important;--y:64%!important}.node-toolkit{--x:50%!important;--y:82%!important}.node-recognition{--x:16%!important;--y:64%!important}.node{min-width:0;gap:7px}.node-orb{width:39px;height:39px;flex-basis:39px;font-size:8px}.node-label b{font-size:12px}.node-label small{max-width:90px;font-size:5px;white-space:normal}.core{width:137px;height:137px}.core-rings{inset:-13px}.core>b{font-size:32px}.core strong{font-size:7px}.core small{font-size:5px}.map-hint{font-size:6px}.detail-panel{top:auto;right:0;bottom:0;left:0;width:100%;height:min(58%,510px);border-right:0;border-bottom:0;border-left:0;border-radius:17px 17px 0 0;transform:translateY(25px)}.panel-content{padding:23px 19px}.panel-content h2{font-size:37px}.detail-grid{grid-template-columns:1fr}.panel-top,.panel-bottom{padding-inline:17px}.site-footer{right:14px;bottom:10px;left:14px;font-size:6px}.site-footer>span:first-child{display:none}.site-footer div{gap:13px}}
 @media(max-width:380px){.portfolio{padding-inline:8px}.map-stage{min-height:405px}.node{gap:5px}.node-orb{width:35px;height:35px;flex-basis:35px}.node-label b{font-size:11px}.node-label small{max-width:78px}.core{width:122px;height:122px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media(max-width:650px){.map-hint{top:8px;bottom:auto}}
+
+/* Portfolio atlas palette and raised cartographic relief */
+:root{--forest:#241f29;--forest2:#342d37;--lime:#d5b274;--ink:#f0e7d5;--muted:#b7a995}
+body{background:radial-gradient(ellipse at 50% 44%,#403641 0,#28232c 45%,#1d1a21 85%)}
+body:before{background-image:linear-gradient(rgba(236,217,177,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(236,217,177,.025) 1px,transparent 1px)}
+.availability i,.panel-bottom>span i{background:#d5b274;box-shadow:0 0 10px #d5b274}
+.contact-link b,.node:hover .node-label b,.node:focus-visible .node-label b,.site-footer a:hover{color:#dfb977}
+.map-stage{perspective:1500px}
+.network{transform:perspective(1500px) translate(calc(-50% + var(--pan-x)),calc(-50% + var(--pan-y))) scale(var(--zoom)) rotateX(5deg) rotateZ(-1deg);transform-style:preserve-3d}
+.wires{overflow:hidden;border:9px solid #846847;border-radius:11px;background:#cbb88e;box-shadow:0 20px 30px rgba(8,7,10,.33),inset 0 0 0 2px rgba(246,231,195,.65),inset 0 0 45px rgba(68,50,36,.2);filter:drop-shadow(0 8px 8px rgba(11,9,12,.24))}
+.ocean{fill:#c5b58f;stroke:#e5d3ad;stroke-width:2}
+.graticule path{fill:none;stroke:rgba(95,89,73,.23);stroke-width:1;stroke-dasharray:3 5}
+.landmasses path{fill:url(#land);stroke:#445b4d;stroke-width:2;stroke-linejoin:round}
+.contours path{fill:none;stroke:rgba(228,207,163,.56);stroke-width:1.4}
+.routes path{fill:none;stroke:#986e51;stroke-width:2;stroke-dasharray:3 7;stroke-linecap:round}
+.mountains path{fill:none;stroke:#554434;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.map-labels text{fill:#493c31;font:11px var(--mono);letter-spacing:2px;text-anchor:middle}
+.map-stars circle{fill:#f1dfb7;stroke:#71634d;stroke-width:2}
+.node{z-index:2;min-width:0;gap:10px}
+.node-orb{width:45px;height:45px;flex-basis:45px;border:2px solid #e2c48b;background:radial-gradient(circle at 35% 30%,#f0d69a,#a87c49 57%,#62452f 100%);box-shadow:0 4px 0 #503a2a,0 8px 18px rgba(22,14,12,.4);color:#392c26;font-weight:500}
+.node-orb:before{inset:-6px;border-color:rgba(108,77,49,.55)}
+.node-orb:after{inset:-11px;border-color:rgba(245,223,176,.55)}
+.node-orb i{top:0;right:0;background:#f6e5bd;box-shadow:0 0 8px #f6e5bd}
+.node-label{gap:3px;padding:6px 9px;border:1px solid rgba(77,58,44,.42);background:rgba(39,32,39,.93);box-shadow:0 3px 8px rgba(30,20,16,.23)}
+.node-label b{color:#f0dfbf;font-size:13px}
+.node-label small{color:#c5ad83;font-size:6px}
+.node:hover .node-orb,.node:focus-visible .node-orb{border-color:#fff0c5;background:radial-gradient(circle at 35% 30%,#fff0c5,#d3a45e 58%,#795232);box-shadow:0 4px 0 #503a2a,0 0 25px rgba(230,190,123,.67)}
+.core{z-index:1;width:138px;height:138px;border:2px solid #b78c55;background:radial-gradient(circle,#3b3038,#211d24 70%);box-shadow:0 0 0 6px rgba(190,151,91,.23),0 8px 18px rgba(30,20,16,.35)}
+.core-rings{inset:-13px;border-color:rgba(186,147,92,.58)}
+.core-rings:before,.core-rings:after{border-color:rgba(186,147,92,.33)}
+.core>b{color:#e5c88d;font-size:32px}
+.core strong{color:#f0e5cf;font-size:7px}
+.core small{color:#c1a779}
+.map-hint{color:#c8b58e}
+.map-hint i,.map-hint span{background:#d5b274;box-shadow:0 0 8px rgba(213,178,116,.6)}
+.detail-panel{border-color:rgba(213,178,116,.37);background:linear-gradient(145deg,rgba(49,41,49,.99),rgba(29,26,32,.99));box-shadow:0 20px 70px rgba(0,0,0,.48)}
+.panel-top,.panel-bottom{border-color:rgba(213,178,116,.2);color:#c1a779}
+.panel-close{border-color:rgba(213,178,116,.5);color:#f0dfbf}
+.panel-close:hover{background:#d5b274;color:#241f29}
+.panel-content h2 em{color:#d5b274}
+.detail-meta,.detail-tags span{color:#d3b77f}
+.detail-card,.toolkit-row{border-color:rgba(213,178,116,.22);background:rgba(213,178,116,.045)}
+.toolkit-row{border-left-color:#bd9560}
+.toolkit-row h3{color:#e1c895}
+.back-map{color:#e2d3b7}
+.site-footer{color:#aa9c86}
+.site-footer a{color:#d1bc93}
+@media(max-width:650px){.wires{border-width:6px;border-radius:8px}.node-label{padding:5px 6px}.node-label b{font-size:11px}.node-label small{font-size:5px}.core{width:112px;height:112px}.core>b{font-size:27px}}

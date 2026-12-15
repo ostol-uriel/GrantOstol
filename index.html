@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0c241a" />
     <meta name="description" content="Grant Ostol is a Software Engineering student, co-founder, and lead architect building data systems and full-stack applications." />
-    <title>Grant Ostol — A Connected Portfolio</title>
+    <title>Grant Ostol — Portfolio Atlas</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,37 +23,43 @@
     <main id="top">
       <section class="portfolio" aria-labelledby="page-title">
         <div class="intro">
-          <p class="eyebrow"><span></span> A PORTFOLIO IN CONNECTIONS</p>
-          <h1 id="page-title">Ideas work better <em>together.</em></h1>
-          <p>Explore the nodes to meet the person, projects, and systems behind the work.</p>
+          <p class="eyebrow"><span></span> AN ILLUSTRATED PORTFOLIO ATLAS</p>
+          <h1 id="page-title">A world built from <em>ideas.</em></h1>
+          <p>Choose a region to explore the work, experience, and tools behind the map.</p>
         </div>
 
         <div class="map-stage" id="neuron-map" aria-label="Interactive portfolio map">
           <div class="network" id="network">
             <svg class="wires" viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="wire" x1="500" y1="310" x2="500" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#c4e49b" stop-opacity=".85"/><stop offset="1" stop-color="#c4e49b" stop-opacity=".13"/></linearGradient></defs>
-              <g class="main-wires">
-                <path d="M500 310C400 250 315 195 205 155"/><path d="M500 310C600 236 692 185 800 145"/>
-                <path d="M500 310C604 335 706 380 810 430"/><path d="M500 310C508 398 510 475 500 540"/>
-                <path d="M500 310C396 338 285 382 180 430"/>
+              <defs><linearGradient id="land" x1="230" y1="90" x2="720" y2="540" gradientUnits="userSpaceOnUse"><stop stop-color="#849381"/><stop offset="1" stop-color="#536a5a"/></linearGradient><filter id="land-shadow" x="-20%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#44372a" flood-opacity=".32"/></filter></defs>
+              <rect class="ocean" x="10" y="10" width="980" height="600" rx="10"/>
+              <g class="graticule"><path d="M30 160H970M20 260H980M20 360H980M30 460H970M200 18C160 180 160 440 205 602M380 15C357 190 360 435 390 605M560 15C585 180 585 445 565 605M745 18C800 200 800 430 750 602"/></g>
+              <g class="landmasses" filter="url(#land-shadow)">
+                <path d="M94 114L132 76 188 64 224 82 260 75 300 105 288 132 318 149 304 177 271 182 258 211 230 219 218 249 194 245 183 218 158 211 141 185 113 173 98 144Z"/>
+                <path d="M248 252L279 265 296 296 285 323 300 348 287 379 275 412 259 448 245 482 225 457 231 423 219 395 229 364 216 337 224 307 214 285Z"/>
+                <path d="M426 133L453 114 486 119 499 136 484 151 458 151 445 169 422 159Z"/>
+                <path d="M451 171L491 160 524 177 539 210 526 249 516 285 493 321 476 311 465 278 446 252 439 220 423 194Z"/>
+                <path d="M495 119L546 91 601 82 650 94 696 82 748 99 804 91 852 111 878 141 859 165 822 166 799 186 763 177 740 195 704 185 681 208 648 197 623 215 599 200 569 212 549 184 516 176Z"/>
+                <path d="M704 218L734 225 755 250 746 273 716 266 698 243Z"/>
+                <path d="M779 380L820 372 856 386 874 409 858 433 818 439 787 421 767 400Z"/>
+                <path d="M902 249L914 257 909 273 898 269Z"/>
               </g>
-              <g class="fine-wires">
-                <path d="M205 155C285 185 320 242 365 270"/><path d="M800 145C718 180 686 232 642 264"/>
-                <path d="M810 430C727 400 685 365 641 347"/><path d="M180 430C265 398 316 366 360 345"/>
-                <path d="M205 155C410 55 663 50 800 145"/><path d="M180 430C365 561 643 568 810 430"/>
-              </g>
-              <g class="synapses"><circle cx="332" cy="218" r="3"/><circle cx="684" cy="207" r="3"/><circle cx="700" cy="376" r="3"/><circle cx="500" cy="440" r="3"/><circle cx="290" cy="378" r="3"/><circle cx="420" cy="271" r="2"/><circle cx="584" cy="256" r="2"/><circle cx="575" cy="370" r="2"/></g>
+              <g class="contours"><path d="M129 126C173 90 239 103 271 142M150 158C190 122 242 131 275 164M239 289C268 282 282 313 267 343M245 365C270 350 278 383 255 415M464 185C493 176 516 198 511 229M469 243C490 228 511 254 493 278M598 117C665 100 724 126 758 153M635 158C694 136 746 159 779 179M803 399C829 388 846 403 843 419"/></g>
+              <g class="routes"><path d="M660 188C604 174 552 190 505 223S410 267 323 278 250 320 246 367"/><path d="M660 188C711 234 752 295 817 405"/><path d="M660 188C592 263 550 365 500 496"/></g>
+              <g class="mountains"><path d="m165 128 12-23 13 23m6-9 10-18 11 18m312 70 13-22 14 22m8-4 10-18 11 18m-38 44 12-20 12 20m138 135 11-19 12 19"/></g>
+              <g class="map-labels"><text x="185" y="285">THE WORKSHOP</text><text x="678" y="242">THE EXPEDITIONS</text><text x="487" y="366">THE TOOLSHED</text><text x="200" y="480">THE ARCHIVE</text><text x="718" y="453">MANILA · HOME PORT</text></g>
+              <g class="map-stars"><circle cx="353" cy="143" r="2"/><circle cx="389" cy="205" r="2"/><circle cx="567" cy="312" r="2"/><circle cx="875" cy="302" r="2"/><circle cx="366" cy="420" r="2"/></g>
             </svg>
 
-            <button class="node node-profile" type="button" data-section="profile" style="--x:20.5%;--y:25%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">01<i></i></span><span class="node-label"><b>Profile</b><small>Education · direction</small></span></button>
-            <button class="node node-experience" type="button" data-section="experience" style="--x:80%;--y:23.5%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">02<i></i></span><span class="node-label"><b>Experience</b><small>Teams · leadership</small></span></button>
-            <button class="node node-projects" type="button" data-section="projects" style="--x:81%;--y:69%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">03<i></i></span><span class="node-label"><b>Projects</b><small>Ideas made tangible</small></span></button>
-            <button class="node node-toolkit" type="button" data-section="toolkit" style="--x:50%;--y:86%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">04<i></i></span><span class="node-label"><b>Toolkit</b><small>Languages · systems · methods</small></span></button>
-            <button class="node node-recognition" type="button" data-section="recognition" style="--x:18%;--y:69%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">05<i></i></span><span class="node-label"><b>Recognition</b><small>Certifications · milestones</small></span></button>
+            <button class="node node-profile" type="button" data-section="profile" style="--x:70%;--y:69%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">01<i></i></span><span class="node-label"><b>Home Port</b><small>Education · direction</small></span></button>
+            <button class="node node-experience" type="button" data-section="experience" style="--x:35%;--y:38%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">02<i></i></span><span class="node-label"><b>Workshop</b><small>Teams · leadership</small></span></button>
+            <button class="node node-projects" type="button" data-section="projects" style="--x:72%;--y:37%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">03<i></i></span><span class="node-label"><b>Expeditions</b><small>Ideas made tangible</small></span></button>
+            <button class="node node-toolkit" type="button" data-section="toolkit" style="--x:50%;--y:76%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">04<i></i></span><span class="node-label"><b>Tool shed</b><small>Languages · systems</small></span></button>
+            <button class="node node-recognition" type="button" data-section="recognition" style="--x:25%;--y:67%" aria-expanded="false" aria-controls="detail-panel"><span class="node-orb">05<i></i></span><span class="node-label"><b>Archive</b><small>Certifications · milestones</small></span></button>
 
-            <div class="core" aria-label="Grant Ostol, co-founder and lead architect"><span class="core-rings"></span><b>GO</b><strong>GRANT OSTOL</strong><small>CO-FOUNDER · LEAD ARCHITECT</small></div>
+            <div class="core" aria-label="Grant Ostol, co-founder and lead architect"><span class="core-rings"></span><b>GO</b><strong>GRANT OSTOL</strong><small>MANILA · PHILIPPINES</small></div>
           </div>
-          <div class="map-hint"><i></i> CLICK A NODE TO EXPLORE <span></span></div>
+          <div class="map-hint"><i></i> SELECT A REGION TO EXPLORE <span></span></div>
           <aside class="detail-panel" id="detail-panel" aria-live="polite" hidden>
             <div class="panel-top"><span id="panel-kicker">PORTFOLIO / NODE</span><button type="button" class="panel-close" data-close aria-label="Close details">×</button></div>
             <div class="panel-content"><h2 id="panel-title" tabindex="-1"></h2><div id="panel-body"></div></div>
