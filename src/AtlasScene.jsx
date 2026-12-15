@@ -6,7 +6,7 @@ import * as THREE from 'three'
 const LAND = [
   { name: 'Archive', sectionId: 'archive', color: '#c9b28b', contourColor: '#8d795a', points: [[-10,.4],[-9.3,-1],[-7.7,-1.5],[-6.2,-.9],[-5.6,.4],[-6.3,1.8],[-7.8,2.2],[-9.3,1.6]] },
   { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-4.6,3.2],[-3.3,2.8],[-2.1,3.5],[-1.7,4.6],[-2.6,5.4],[-4,5.2],[-4.8,4.3]] },
-  { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-5.2,-3.2],[-4,-4],[-2.6,-3.7],[-1.8,-2.7],[-2.1,-1.5],[-3.5,-1.2],[-4.8,-1.8]] },
+  { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-6.2,-2.1],[-5,-2.9],[-3.6,-2.6],[-2.8,-1.6],[-3.1,-0.4],[-4.5,-0.1],[-5.8,-0.7]] },
   { name: 'Expeditions', sectionId: 'expeditions', color: '#92aaa1', contourColor: '#5d756d', points: [[2.5,-4.2],[4,-4.7],[5.8,-4.5],[7.5,-3.7],[9,-2.5],[8.7,-1.4],[7.2,-1],[5.7,-1.4],[4.3,-1.1],[3.1,-2.2]] },
   { name: 'Manila', sectionId: 'manila', color: '#c6a083', contourColor: '#80644f', points: [[-1.4,-1],[-.3,-1.5],[1.1,-1.1],[1.7,.1],[1,.9],[-.3,1.2],[-1.4,.6]] },
   { name: 'The Signal Tower', sectionId: 'signal-tower', color: '#9a91b7', contourColor: '#655d7d', points: [[6.2,2.2],[7.2,1.8],[8.4,2.2],[9.1,3.2],[8.7,4.2],[7.5,4.6],[6.4,4],[6.1,3]] },
@@ -138,6 +138,20 @@ function BrassPin({ section, selected, onSelect }) {
       <mesh rotation={[Math.PI/2, 0, 0]}><torusGeometry args={[0.25, 0.026, 6, 16]} /><meshStandardMaterial color="#e0c58c" metalness={0.8} roughness={0.27} /></mesh>
       <mesh><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#f4e6c7" emissive="#b99052" emissiveIntensity={0.5} /></mesh>
     </group>
+    {section.id === 'manila' && (
+      <group position={[0, 0.58, 0]} scale={selected ? 1.12 : 1}>
+        <mesh position={[0, -0.04, 0]} castShadow>
+          <boxGeometry args={[0.44, 0.12, 0.16]} />
+          <meshStandardMaterial color="#e2bd70" emissive="#8b6335" emissiveIntensity={0.45} metalness={0.82} roughness={0.24} />
+        </mesh>
+        {[-0.17, 0, 0.17].map((x, index) => (
+          <mesh key={x} position={[x, index === 1 ? 0.16 : 0.1, 0]} rotation={[0, 0, index === 1 ? 0 : index === 0 ? -0.22 : 0.22]} castShadow>
+            <coneGeometry args={[0.08, 0.28, 4]} />
+            <meshStandardMaterial color="#efcf86" emissive="#8b6335" emissiveIntensity={0.5} metalness={0.85} roughness={0.22} />
+          </mesh>
+        ))}
+      </group>
+    )}
     <Html position={[0, section.id === 'manila' ? 1.05 : 0.72, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
       <button
         type="button"
@@ -217,7 +231,6 @@ function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
   }
 
   return <>
-    <color attach="background" args={['#29242c']} />
     <fog attach="fog" args={['#29242c', 28, 62]} />
     <ambientLight intensity={0.78} color="#eadcc1" />
     <hemisphereLight args={['#f0dfc0', '#322733', 1.0]} />
@@ -294,7 +307,7 @@ export default function AtlasScene({ sections, selected, onSelect, onReset }) {
     dpr={[1, 1.5]}
     shadows
     camera={{ position: [0, 15, 21], fov: 38, near: 0.1, far: 90 }}
-    gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }}
+    gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
     fallback={<div className="canvas-fallback">The atlas needs WebGL. Use the section menu to explore the portfolio.</div>}
   >
     <AtlasWorld

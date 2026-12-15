@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
 
 const sections = [
@@ -7,8 +7,11 @@ const sections = [
     title: 'A grounded beginning.', kicker: '01 / MANILA',
     content: <>
       <p className="panel-lead">I’m Grant Ostol, a Computer Science student specializing in Software Engineering at FEU Institute of Technology. I enjoy building reliable systems where data, product thinking, and clear interfaces meet.</p>
-      <div className="info-card"><span className="mini-label">EDUCATION · 2023–2027</span><h3>B.S. Computer Science</h3><p>FEU Institute of Technology<br/>Specialization in Software Engineering</p></div>
-      <div className="stack-card"><span className="mini-label">CORE STACK</span><p>React · TypeScript · JavaScript · Python · Java · C++ · SQL · Git/GitHub · Linux</p></div>
+      <div className="info-card home-port-card">
+        <div className="home-port-heading"><span className="home-port-mark" aria-hidden="true">♛</span><div><span className="mini-label">EDUCATION · 2023–2027</span><h3>B.S. Computer Science</h3></div></div>
+        <p>FEU Institute of Technology<br/>Specialization in Software Engineering</p>
+      </div>
+      <div className="stack-card home-port-stack"><span className="mini-label">CORE STACK</span><p>React · TypeScript · JavaScript · Python · Java · C++ · SQL · Git/GitHub · Linux</p></div>
       <p className="section-note">Relevant coursework: Data Structures & Algorithms, Database Management Systems, Software Engineering, Information Assurance & Security, Artificial Intelligence, Operating Systems, and Compiler Design.</p>
     </>,
   },
@@ -35,7 +38,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-3.2, -1.8],
+    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-4.8, -1.2],
     title: 'Tools for building.', kicker: '04 / THE INSTRUMENT ROOM',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">BACKEND · DISTRIBUTED SYSTEMS</span><p>Python · Java · C++ · SQL · REST APIs · Apache Kafka · Debezium CDC · Event-Driven Architecture</p></div>
@@ -76,11 +79,55 @@ const sections = [
 
 function ContentPanel({ section, onClose, visible }) {
   if (!section) return null
-  return <aside className={`content-panel ${visible ? 'panel-visible' : ''}`} aria-labelledby="panel-title" aria-live="polite">
+  return <aside className={`content-panel ${section.id === 'manila' ? 'content-panel-home' : ''} ${visible ? 'panel-visible' : ''}`} aria-labelledby="panel-title" aria-live="polite">
     <div className="panel-header"><div><span className="panel-kicker">{section.kicker}</span><h2 id="panel-title">{section.title}</h2></div><button type="button" className="close-button" onClick={onClose} aria-label="Back to atlas overview">×</button></div>
     <div className="panel-scroll">{section.content}</div>
     <div className="panel-footer"><span><i /> GRANT OSTOL · MANILA</span><button type="button" onClick={onClose}>BACK TO OVERVIEW <b>↙</b></button></div>
   </aside>
+}
+
+function ConstellationBackground() {
+  const videoRef = useRef(null)
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleChange = ({ matches }) => setReducedMotion(matches)
+
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    if (reducedMotion) {
+      video.pause()
+      video.currentTime = 0
+      return
+    }
+
+    video.play().catch((error) => {
+      console.warn('Constellation background could not autoplay.', error)
+    })
+  }, [reducedMotion])
+
+  return (
+    <video
+      ref={videoRef}
+      className={`constellation-background ${reducedMotion ? 'constellation-background-static' : ''}`}
+      src="/constellation-bg.mp4"
+      muted
+      loop
+      playsInline
+      autoPlay={!reducedMotion}
+      aria-hidden="true"
+      tabIndex={-1}
+    />
+  )
 }
 
 export default function App() {
@@ -101,6 +148,7 @@ export default function App() {
     <main id="overview" className="scene-wrap">
       <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Click a region, drag to rotate the atlas, or scroll to zoom.</p></div>
       <div className="map-frame">
+        <ConstellationBackground />
         <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onReset={resetAtlas} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
