@@ -4,12 +4,12 @@ import { ContactShadows, Html, Line, OrbitControls, RoundedBox } from '@react-th
 import * as THREE from 'three'
 
 const LAND = [
-  { name: 'Archive', sectionId: 'archive', color: '#c9b28b', contourColor: '#8d795a', points: [[-10,.4],[-9.3,-1],[-7.7,-1.5],[-6.2,-.9],[-5.6,.4],[-6.3,1.8],[-7.8,2.2],[-9.3,1.6]] },
-  { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-4.8,3.2],[-3.6,2.8],[-2.4,3.3],[-1.8,4.2],[-2.2,5.2],[-3.4,5.6],[-4.6,5.1],[-5.1,4.2]] },
-  { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-6.2,-2.1],[-5,-2.9],[-3.6,-2.6],[-2.8,-1.6],[-3.1,-0.4],[-4.5,-0.1],[-5.8,-0.7]] },
-  { name: 'Expeditions', sectionId: 'expeditions', color: '#92aaa1', contourColor: '#5d756d', points: [[2.5,-4.2],[4,-4.7],[5.8,-4.5],[7.5,-3.7],[9,-2.5],[8.7,-1.4],[7.2,-1],[5.7,-1.4],[4.3,-1.1],[3.1,-2.2]] },
-  { name: 'Manila', sectionId: 'manila', color: '#c6a083', contourColor: '#80644f', points: [[-1.4,-1],[-.3,-1.5],[1.1,-1.1],[1.7,.1],[1,.9],[-.3,1.2],[-1.4,.6]] },
-  { name: 'The Signal Tower', sectionId: 'signal-tower', color: '#9a91b7', contourColor: '#655d7d', points: [[6.2,2.2],[7.2,1.8],[8.4,2.2],[9.1,3.2],[8.7,4.2],[7.5,4.6],[6.4,4],[6.1,3]] },
+  { name: 'Archive', sectionId: 'archive', color: '#c9b28b', contourColor: '#8d795a', points: [[-12.2,.8],[-11.5,-.7],[-10,-1.2],[-8.6,-.5],[-8.2,.8],[-9,.2],[-10,2.2],[-11.6,2.1]] },
+  { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-7.5,3.7],[-6.2,3.2],[-5,3.8],[-4.5,4.8],[-5.1,5.8],[-6.5,6.1],[-7.7,5.4]] },
+  { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-9,-4.8],[-7.8,-5.5],[-6.3,-5.2],[-5.5,-4.2],[-5.8,-3],[-7.2,-2.7],[-8.6,-3.3]] },
+  { name: 'Expeditions', sectionId: 'expeditions', color: '#92aaa1', contourColor: '#5d756d', points: [[1.5,-2.7],[3,-3.2],[4.8,-2.9],[6,-1.8],[5.7,-.4],[4.2,.1],[2.8,-.3],[1.7,-1.2]] },
+  { name: 'Manila', sectionId: 'manila', color: '#c6a083', contourColor: '#80644f', points: [[-3,-.2],[-2,.1],[-.8,-.2],[-.2,.8],[-.8,1.8],[-2.1,2],[-3,1.2]] },
+  { name: 'The Signal Tower', sectionId: 'signal-tower', color: '#9a91b7', contourColor: '#655d7d', points: [[7,3.2],[8.2,2.8],[9.5,3.3],[10.4,4.4],[9.9,5.5],[8.5,5.8],[7.3,5]] },
 ]
 
 function makeLandGeometry(points) {
@@ -26,11 +26,19 @@ function makeLandGeometry(points) {
   return new THREE.ExtrudeGeometry(shape, { depth: 0.19, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.055, bevelThickness: 0.08, curveSegments: 3 })
 }
 
-function makeLandShapeGeometry(points) {
+function makeTerrainLayerGeometry(points) {
   const shape = new THREE.Shape()
   points.forEach(([x, z], index) => index ? shape.lineTo(x, -z) : shape.moveTo(x, -z))
   shape.closePath()
-  return new THREE.ShapeGeometry(shape, 1)
+  return new THREE.ExtrudeGeometry(shape, {
+    depth: 0.08,
+    bevelEnabled: true,
+    bevelSegments: 1,
+    steps: 1,
+    bevelSize: 0.035,
+    bevelThickness: 0.025,
+    curveSegments: 1,
+  })
 }
 
 function Landmass({ region, selected, onMapSelect }) {
@@ -39,8 +47,8 @@ function Landmass({ region, selected, onMapSelect }) {
     const cx = region.points.reduce((sum, p) => sum + p[0], 0) / region.points.length
     const cz = region.points.reduce((sum, p) => sum + p[1], 0) / region.points.length
     return [0.88, 0.72, 0.54].map((scale, index) => ({
-      height: 0.16 + index * 0.1,
-      geometry: makeLandShapeGeometry(region.points.map(([x, z]) => [
+      height: 0.27 + index * 0.13,
+      geometry: makeTerrainLayerGeometry(region.points.map(([x, z]) => [
         cx + (x - cx) * scale,
         cz + (z - cz) * scale,
       ])),
@@ -66,14 +74,14 @@ function Landmass({ region, selected, onMapSelect }) {
       />
     </mesh>
     {elevationLayers.map(({ height, geometry: layerGeometry }, index) => (
-      <mesh key={index} position={[0, height, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <mesh key={index} position={[0, height, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow>
         <primitive object={layerGeometry} attach="geometry" />
         <meshStandardMaterial
-          color={selected ? '#dfbd78' : region.color}
-          roughness={0.92}
-          metalness={0.02}
-          transparent
-          opacity={0.78 - index * 0.12}
+          color={selected ? '#e3c47f' : index === 0 ? '#d1b98d' : index === 1 ? '#bda77f' : '#9c8a69'}
+          emissive={selected ? '#6f4c28' : '#000000'}
+          emissiveIntensity={selected ? 0.24 : 0}
+          roughness={0.88}
+          metalness={0.05}
         />
       </mesh>
     ))}
@@ -93,11 +101,11 @@ function MapGrid() {
 
 function Routes() {
   const routes = [
-    [[-7.6,0.4],[-6.1,1.8],[-4.7,3.0],[-3.2,4.2]],
-    [[-3.2,4.2],[-1.5,2.5],[0,0]],
-    [[0,0],[-1.5,-.8],[-3.2,-1.8]],
-    [[0,0],[2.2,-1],[5.2,-2.3]],
-    [[0,0],[2.8,1.2],[5.1,2.2],[7.4,3.2]],
+    [[-10.2,1.6],[-8.2,2.8],[-6.7,3.6],[-5.8,4.8]],
+    [[-5.8,4.8],[-3.8,3.2],[-1.2,.8]],
+    [[-1.2,.8],[-3.6,-1.2],[-7.2,-3.8]],
+    [[-1.2,.8],[1,0],[3.6,-1.2]],
+    [[-1.2,.8],[3.2,1.4],[6,2.8],[8.8,4.2]],
   ]
   const trailPoints = routes.map((route) => {
     const curve = new THREE.CatmullRomCurve3(
@@ -118,7 +126,7 @@ function ProjectRoutes({ projects }) {
     const midX = 5.2 + (x - 5.2) * 0.48
     const midZ = -2.3 + (z + 2.3) * 0.48
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(5.2, 0.34, -2.3),
+      new THREE.Vector3(3.6, 0.34, -1.2),
       new THREE.Vector3(midX - 0.45, 0.34, midZ + 0.35),
       new THREE.Vector3(midX + 0.35, 0.34, midZ - 0.25),
       new THREE.Vector3(x, 0.34, z),
@@ -608,8 +616,6 @@ export default function AtlasScene({ sections, projects, selected, activeProject
 
   useEffect(() => {
     const handleWheel = (event) => {
-      event.preventDefault()
-
       const controls = controlsRef.current
       const camera = cameraRef.current
       if (!camera) return

@@ -67,7 +67,7 @@ const expeditionProjects = [
 
 const sections = [
   {
-    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [0, 0], icon: '♛',
+    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [-1.2, 0.8], icon: '♛',
     title: 'A grounded beginning.', kicker: '01 / MANILA',
     content: <>
       <p className="panel-lead">I’m Grant Ostol, a Computer Science student specializing in Software Engineering at FEU Institute of Technology. I enjoy building reliable systems where data, product thinking, and clear interfaces meet.</p>
@@ -80,7 +80,7 @@ const sections = [
     </>,
   },
   {
-    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-3.2, 4.2], icon: '♜',
+    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-5.8, 4.8], icon: '♜',
     title: 'People make the work.', kicker: '02 / THE WORKSHOP',
     content: <>
       <p className="panel-lead">I work across architecture, front-end engineering, team coordination, and external partnerships.</p>
@@ -90,12 +90,12 @@ const sections = [
     </>,
   },
   {
-    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [5.2, -2.3], icon: '♞',
+    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [3.6, -1.2], icon: '♞',
     title: 'Ideas made tangible.', kicker: '03 / EXPEDITIONS',
     content: null,
   },
   {
-    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-4.8, -1.2], icon: '♝',
+    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-7.2, -3.8], icon: '♝',
     title: 'Tools for building.', kicker: '04 / THE INSTRUMENT ROOM',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">BACKEND · DISTRIBUTED SYSTEMS</span><p>Python · Java · C++ · SQL · REST APIs · Apache Kafka · Debezium CDC · Event-Driven Architecture</p></div>
@@ -105,7 +105,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'archive', nav: 'The Archive', label: 'THE ARCHIVE', position: [-7.6, 0.4], icon: '♚',
+    id: 'archive', nav: 'The Archive', label: 'THE ARCHIVE', position: [-10.2, 1.6], icon: '♚',
     title: 'Milestones kept.', kicker: '05 / THE ARCHIVE',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">PUBLICATION</span><h3>ICSEC 2026</h3><p>Publication entry ready for the paper title, authors, and link.</p></div>
@@ -117,7 +117,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'signal-tower', nav: 'The Signal Tower', label: 'THE SIGNAL TOWER', position: [7.4, 3.2], icon: '⌁',
+    id: 'signal-tower', nav: 'The Signal Tower', label: 'THE SIGNAL TOWER', position: [8.8, 4.2], icon: '⌁',
     title: 'Let’s stay connected.', kicker: '06 / THE SIGNAL TOWER',
     content: <div className="stack-list">
       <p className="panel-lead">I’m open to conversations about software engineering, data systems, and collaborative projects.</p>
