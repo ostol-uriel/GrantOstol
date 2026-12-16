@@ -354,7 +354,7 @@ button {
 .scene-footer {
   display: flex;
   width: min(1360px, calc(100vw - 64px));
-  margin-top: 16px;
+  margin-top: 28px;
   justify-content: space-between;
   color: #9e927c;
   font: 7px var(--font-mono);
