@@ -5,7 +5,7 @@ import * as THREE from 'three'
 
 const LAND = [
   { name: 'Archive', sectionId: 'archive', color: '#c9b28b', contourColor: '#8d795a', points: [[-10,.4],[-9.3,-1],[-7.7,-1.5],[-6.2,-.9],[-5.6,.4],[-6.3,1.8],[-7.8,2.2],[-9.3,1.6]] },
-  { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-4.6,3.2],[-3.3,2.8],[-2.1,3.5],[-1.7,4.6],[-2.6,5.4],[-4,5.2],[-4.8,4.3]] },
+  { name: 'Workshop', sectionId: 'workshop', color: '#a8b39a', contourColor: '#68775f', points: [[-4.8,3.2],[-3.6,2.8],[-2.4,3.3],[-1.8,4.2],[-2.2,5.2],[-3.4,5.6],[-4.6,5.1],[-5.1,4.2]] },
   { name: 'Instrument Room', sectionId: 'instruments', color: '#b7a3a0', contourColor: '#806b69', points: [[-6.2,-2.1],[-5,-2.9],[-3.6,-2.6],[-2.8,-1.6],[-3.1,-0.4],[-4.5,-0.1],[-5.8,-0.7]] },
   { name: 'Expeditions', sectionId: 'expeditions', color: '#92aaa1', contourColor: '#5d756d', points: [[2.5,-4.2],[4,-4.7],[5.8,-4.5],[7.5,-3.7],[9,-2.5],[8.7,-1.4],[7.2,-1],[5.7,-1.4],[4.3,-1.1],[3.1,-2.2]] },
   { name: 'Manila', sectionId: 'manila', color: '#c6a083', contourColor: '#80644f', points: [[-1.4,-1],[-.3,-1.5],[1.1,-1.1],[1.7,.1],[1,.9],[-.3,1.2],[-1.4,.6]] },
@@ -60,8 +60,8 @@ function MapGrid() {
 
 function Routes() {
   const routes = [
-    [[-7.4,2.3],[-5.8,3.1],[-2.8,4.2]],
-    [[-2.8,4.2],[-1.5,2.5],[0,0]],
+    [[-7.6,0.4],[-6.1,1.8],[-4.7,3.0],[-3.2,4.2]],
+    [[-3.2,4.2],[-1.5,2.5],[0,0]],
     [[0,0],[-1.5,-.8],[-3.2,-1.8]],
     [[0,0],[2.2,-1],[5.2,-2.3]],
     [[0,0],[2.8,1.2],[5.1,2.2],[7.4,3.2]],
@@ -104,20 +104,130 @@ function Dust() {
   return <points geometry={geometry}><pointsMaterial color="#f1dfb9" size={0.035} transparent opacity={0.35} sizeAttenuation depthWrite={false} /></points>
 }
 
-function BrassPin({ section, selected, onSelect }) {
+function ChessBase() {
+  return <>
+    <mesh position={[0, 0.08, 0]} castShadow>
+      <cylinderGeometry args={[0.38, 0.44, 0.16, 8]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0, 0.19, 0]} castShadow>
+      <cylinderGeometry args={[0.28, 0.36, 0.12, 8]} />
+      <meshStandardMaterial color="#c9b887" roughness={0.48} metalness={0.22} />
+    </mesh>
+    <mesh position={[0, 0.36, 0]} castShadow>
+      <cylinderGeometry args={[0.17, 0.25, 0.28, 8]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+  </>
+}
+
+function ChessPiece({ type }) {
+  if (type === 'workshop') return <>
+    <ChessBase />
+    <mesh position={[0, 0.78, 0]} castShadow>
+      <boxGeometry args={[0.48, 0.68, 0.48]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    {[-0.19, 0.19].map((x) => (
+      <group key={x}>
+        <mesh position={[x, 1.17, -0.19]} castShadow><boxGeometry args={[0.18, 0.22, 0.18]} /><meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} /></mesh>
+        <mesh position={[x, 1.17, 0.19]} castShadow><boxGeometry args={[0.18, 0.22, 0.18]} /><meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} /></mesh>
+      </group>
+    ))}
+  </>
+
+  if (type === 'expeditions') return <>
+    <ChessBase />
+    <mesh position={[0, 0.72, 0]} rotation={[0, 0, -0.12]} castShadow>
+      <coneGeometry args={[0.31, 0.72, 6]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0.08, 1.02, 0.12]} rotation={[0.2, 0, -0.18]} castShadow>
+      <boxGeometry args={[0.46, 0.23, 0.28]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0.24, 1.05, 0.3]} castShadow>
+      <coneGeometry args={[0.12, 0.24, 5]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+  </>
+
+  if (type === 'instruments') return <>
+    <ChessBase />
+    <mesh position={[0, 0.76, 0]} castShadow>
+      <coneGeometry args={[0.28, 0.78, 6]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0, 0.92, 0.16]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+      <torusGeometry args={[0.19, 0.035, 4, 8]} />
+      <meshStandardMaterial color="#78968e" roughness={0.42} metalness={0.32} />
+    </mesh>
+  </>
+
+  if (type === 'archive') return <>
+    <ChessBase />
+    <mesh position={[0, 0.78, 0]} castShadow>
+      <cylinderGeometry args={[0.24, 0.34, 0.68, 8]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0, 1.19, 0]} castShadow>
+      <cylinderGeometry args={[0.35, 0.24, 0.16, 8]} />
+      <meshStandardMaterial color="#c9a66a" roughness={0.42} metalness={0.52} />
+    </mesh>
+    <mesh position={[0, 1.42, 0]} castShadow>
+      <boxGeometry args={[0.1, 0.34, 0.1]} />
+      <meshStandardMaterial color="#c9a66a" roughness={0.42} metalness={0.52} />
+    </mesh>
+    <mesh position={[0, 1.48, 0]} castShadow>
+      <boxGeometry args={[0.28, 0.1, 0.1]} />
+      <meshStandardMaterial color="#c9a66a" roughness={0.42} metalness={0.52} />
+    </mesh>
+  </>
+
+  if (type === 'signal-tower') return <>
+    <ChessBase />
+    <mesh position={[0, 0.82, 0]} castShadow>
+      <cylinderGeometry args={[0.25, 0.34, 0.82, 8]} />
+      <meshStandardMaterial color="#78968e" roughness={0.48} metalness={0.28} />
+    </mesh>
+    <mesh position={[0, 1.35, 0]} castShadow>
+      <cylinderGeometry args={[0.05, 0.08, 0.48, 6]} />
+      <meshStandardMaterial color="#c9a66a" roughness={0.42} metalness={0.52} />
+    </mesh>
+  </>
+
+  return <>
+    <ChessBase />
+    <mesh position={[0, 0.78, 0]} castShadow>
+      <cylinderGeometry args={[0.22, 0.31, 0.68, 8]} />
+      <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+    </mesh>
+    <mesh position={[0, 1.18, 0]} castShadow>
+      <cylinderGeometry args={[0.34, 0.23, 0.16, 8]} />
+      <meshStandardMaterial color="#c9a66a" roughness={0.42} metalness={0.52} />
+    </mesh>
+    {[-0.22, 0, 0.22].map((x, index) => (
+      <mesh key={x} position={[x, 1.42 + (index === 1 ? 0.12 : 0), 0]} rotation={[0, 0, index === 0 ? -0.2 : index === 2 ? 0.2 : 0]} castShadow>
+        <coneGeometry args={[0.09, 0.36, 5]} />
+        <meshStandardMaterial color="#d9c99f" roughness={0.52} metalness={0.18} />
+      </mesh>
+    ))}
+  </>
+}
+
+function ChessMarker({ section, selected, onSelect }) {
   const [x, z] = section.position
-  const orb = useRef()
+  const piece = useRef()
   const glow = useRef()
   const { invalidate } = useThree()
 
   useEffect(() => invalidate(), [selected, invalidate])
 
   useFrame((_, delta) => {
-    if (!orb.current) return
+    if (!piece.current) return
 
-    const targetScale = selected ? 1.28 : 1
-    const scale = THREE.MathUtils.damp(orb.current.scale.x, targetScale, 10, delta)
-    orb.current.scale.setScalar(scale)
+    const targetY = selected ? 0.24 : 0
+    piece.current.position.y = THREE.MathUtils.damp(piece.current.position.y, targetY, 8, delta)
 
     if (glow.current) {
       glow.current.emissiveIntensity = THREE.MathUtils.damp(
@@ -128,38 +238,29 @@ function BrassPin({ section, selected, onSelect }) {
       )
     }
 
-    if (Math.abs(scale - targetScale) > 0.003) invalidate()
+    if (Math.abs(piece.current.position.y - targetY) > 0.003) invalidate()
   })
 
   return <group position={[x, 0.42, z]} onClick={(event) => { event.stopPropagation(); onSelect(section.id) }} onPointerOver={(event) => { event.stopPropagation(); document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = 'auto' }}>
-    <mesh position={[0, -0.21, 0]} castShadow><cylinderGeometry args={[0.045, 0.13, 0.48, 8]} /><meshStandardMaterial color="#a97842" metalness={0.8} roughness={0.28} /></mesh>
-    <group ref={orb} position={[0, 0.12, 0]}>
-      <mesh castShadow><sphereGeometry args={[0.18, 12, 10]} /><meshStandardMaterial ref={glow} color={selected ? '#f0d390' : '#c59b5d'} metalness={0.85} roughness={0.23} emissive="#664224" emissiveIntensity={0.13} /></mesh>
-      <mesh rotation={[Math.PI/2, 0, 0]}><torusGeometry args={[0.25, 0.026, 6, 16]} /><meshStandardMaterial color="#e0c58c" metalness={0.8} roughness={0.27} /></mesh>
-      <mesh><sphereGeometry args={[0.045, 8, 8]} /><meshStandardMaterial color="#f4e6c7" emissive="#b99052" emissiveIntensity={0.5} /></mesh>
+    <mesh position={[0, 0.58, 0]} castShadow>
+      <cylinderGeometry args={[0.52, 0.52, 1.16, 8]} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+    </mesh>
+    <group ref={piece} position={[0, 0.22, 0]} scale={0.72}>
+      <ChessPiece type={section.id} />
+      <mesh position={[0, 0.19, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.43, 0.035, 5, 12]} />
+        <meshStandardMaterial ref={glow} color="#c9a66a" emissive="#c9a66a" emissiveIntensity={selected ? 0.72 : 0.08} metalness={0.72} roughness={0.32} />
+      </mesh>
     </group>
-    {section.id === 'manila' && (
-      <group position={[0, 0.58, 0]} scale={selected ? 1.12 : 1}>
-        <mesh position={[0, -0.04, 0]} castShadow>
-          <boxGeometry args={[0.44, 0.12, 0.16]} />
-          <meshStandardMaterial color="#e2bd70" emissive="#8b6335" emissiveIntensity={0.45} metalness={0.82} roughness={0.24} />
-        </mesh>
-        {[-0.17, 0, 0.17].map((x, index) => (
-          <mesh key={x} position={[x, index === 1 ? 0.16 : 0.1, 0]} rotation={[0, 0, index === 1 ? 0 : index === 0 ? -0.22 : 0.22]} castShadow>
-            <coneGeometry args={[0.08, 0.28, 4]} />
-            <meshStandardMaterial color="#efcf86" emissive="#8b6335" emissiveIntensity={0.5} metalness={0.85} roughness={0.22} />
-          </mesh>
-        ))}
-      </group>
-    )}
-    <Html position={[0, section.id === 'manila' ? 1.05 : 0.72, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
+    <Html position={[0, 1.72, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
       <button
         type="button"
         className={`map-pin-label ${section.id === 'manila' ? 'map-pin-label-home' : ''} ${selected ? 'map-pin-label-active' : ''}`}
         aria-label={`Open ${section.nav}`}
         onClick={(event) => { event.stopPropagation(); onSelect(section.id) }}
       >
-        <span aria-hidden="true">{section.id === 'manila' ? '01' : '✦'}</span>
+        <span aria-hidden="true">{section.icon}</span>
         {section.nav}
       </button>
     </Html>
@@ -181,10 +282,14 @@ function CameraRig({ selected, controlsRef }) {
   const goalTarget = useMemo(() => new THREE.Vector3(...destination.target), [destination])
 
   useEffect(() => {
-    if (controlsRef.current) lookAt.current.copy(controlsRef.current.target)
+    if (controlsRef.current) {
+      controlsRef.current.enabled = false
+      controlsRef.current.target.copy(goalTarget)
+      lookAt.current.copy(controlsRef.current.target)
+    }
     settledKey.current = null
     invalidate()
-  }, [key, destination, invalidate, controlsRef])
+  }, [key, destination, goalTarget, invalidate, controlsRef])
   useFrame((_, delta) => {
     if (settledKey.current === key) return
 
@@ -194,15 +299,18 @@ function CameraRig({ selected, controlsRef }) {
     camera.position.lerp(goalPosition, ease)
     lookAt.current.lerp(goalTarget, ease)
     camera.lookAt(lookAt.current)
-    if (controlsRef.current) {
-      controlsRef.current.target.copy(lookAt.current)
-      controlsRef.current.update()
-    }
     const done = camera.position.distanceTo(goalPosition) < 0.035 && lookAt.current.distanceTo(goalTarget) < 0.025
     if (done) {
       camera.position.copy(goalPosition)
       lookAt.current.copy(goalTarget)
-      if (settledKey.current !== key) settledKey.current = key
+      if (settledKey.current !== key) {
+        settledKey.current = key
+        if (controlsRef.current) {
+          controlsRef.current.target.copy(goalTarget)
+          controlsRef.current.enabled = !selected
+          controlsRef.current.update()
+        }
+      }
     } else invalidate()
   })
   return null
@@ -257,7 +365,7 @@ function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
       {LAND.map((region) => <Landmass key={region.name} region={region} selected={selected?.id === region.sectionId} onMapSelect={selectClosestRegion} />)}
       <Routes />
       <Compass />
-      {sections.map((section) => <BrassPin key={section.id} section={section} selected={selected?.id === section.id} onSelect={onSelect} />)}
+      {sections.map((section) => <ChessMarker key={section.id} section={section} selected={selected?.id === section.id} onSelect={onSelect} />)}
       <Dust />
       <ContactShadows position={[0, -0.02, 0]} opacity={0.3} scale={26} blur={2.4} far={11} resolution={256} />
     </group>

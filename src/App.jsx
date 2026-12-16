@@ -3,7 +3,7 @@ import AtlasScene from './AtlasScene.jsx'
 
 const sections = [
   {
-    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [0, 0],
+    id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [0, 0], icon: '♛',
     title: 'A grounded beginning.', kicker: '01 / MANILA',
     content: <>
       <p className="panel-lead">I’m Grant Ostol, a Computer Science student specializing in Software Engineering at FEU Institute of Technology. I enjoy building reliable systems where data, product thinking, and clear interfaces meet.</p>
@@ -11,12 +11,12 @@ const sections = [
         <div className="home-port-heading"><span className="home-port-mark" aria-hidden="true">♛</span><div><span className="mini-label">EDUCATION · 2023–2027</span><h3>B.S. Computer Science</h3></div></div>
         <p>FEU Institute of Technology<br/>Specialization in Software Engineering</p>
       </div>
-      <div className="stack-card home-port-stack"><span className="mini-label">CORE STACK</span><p>React · TypeScript · JavaScript · Python · Java · C++ · SQL · Git/GitHub · Linux</p></div>
+      <div className="stack-card home-port-stack"><span className="mini-label">CORE STACK</span><p>React · TypeScript · JavaScript · Python · Java · C++ · SQL · Git/GitHub · Linux · HTML · PHP · MATLAB · NoSQL</p></div>
       <p className="section-note">Relevant coursework: Data Structures & Algorithms, Database Management Systems, Software Engineering, Information Assurance & Security, Artificial Intelligence, Operating Systems, and Compiler Design.</p>
     </>,
   },
   {
-    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-2.8, 4.2],
+    id: 'workshop', nav: 'The Workshop', label: 'THE WORKSHOP', position: [-3.2, 4.2], icon: '♜',
     title: 'People make the work.', kicker: '02 / THE WORKSHOP',
     content: <>
       <p className="panel-lead">I work across architecture, front-end engineering, team coordination, and external partnerships.</p>
@@ -26,7 +26,7 @@ const sections = [
     </>,
   },
   {
-    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [5.2, -2.3],
+    id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [5.2, -2.3], icon: '♞',
     title: 'Ideas made tangible.', kicker: '03 / EXPEDITIONS',
     content: <div className="project-list">
       <article className="info-card"><span className="mini-label">DATABASE MODERNIZATION · CS EXPO 2026</span><h3>G.R.A.S.Y.A.</h3><p>Event-driven PostgreSQL to MongoDB Atlas modernization using Kafka, Debezium CDC, and BLAKE3 Merkle tree verification. Designed the Merkle logic and a dashboard/HITL workflow for row-level integrity across datasets up to 50,000 rows.</p></article>
@@ -38,7 +38,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-4.8, -1.2],
+    id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-4.8, -1.2], icon: '♝',
     title: 'Tools for building.', kicker: '04 / THE INSTRUMENT ROOM',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">BACKEND · DISTRIBUTED SYSTEMS</span><p>Python · Java · C++ · SQL · REST APIs · Apache Kafka · Debezium CDC · Event-Driven Architecture</p></div>
@@ -48,7 +48,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'archive', nav: 'The Archive', label: 'THE ARCHIVE', position: [-7.4, 2.3],
+    id: 'archive', nav: 'The Archive', label: 'THE ARCHIVE', position: [-7.6, 0.4], icon: '♚',
     title: 'Milestones kept.', kicker: '05 / THE ARCHIVE',
     content: <div className="stack-list">
       <div className="stack-card"><span className="mini-label">PUBLICATION</span><h3>ICSEC 2026</h3><p>Publication entry ready for the paper title, authors, and link.</p></div>
@@ -60,7 +60,7 @@ const sections = [
     </div>,
   },
   {
-    id: 'signal-tower', nav: 'The Signal Tower', label: 'THE SIGNAL TOWER', position: [7.4, 3.2],
+    id: 'signal-tower', nav: 'The Signal Tower', label: 'THE SIGNAL TOWER', position: [7.4, 3.2], icon: '⌁',
     title: 'Let’s stay connected.', kicker: '06 / THE SIGNAL TOWER',
     content: <div className="stack-list">
       <p className="panel-lead">I’m open to conversations about software engineering, data systems, and collaborative projects.</p>
@@ -140,7 +140,7 @@ export default function App() {
     <header className="hud-bar">
       <a className="wordmark" href="#overview" onClick={(event) => { event.preventDefault(); resetAtlas() }} aria-label="Return to atlas overview"><span className="brand-seal">GO</span><span>GRANT OSTOL <small>· ATLAS</small></span></a>
       <nav className="hud-nav" aria-label="Portfolio regions">
-        {sections.map((section, index) => <button key={section.id} type="button" onClick={() => selectSection(section.id)} aria-current={selectedId === section.id ? 'page' : undefined} className={`hud-link ${selectedId === section.id ? 'hud-link-active' : ''}`}><span>0{index + 1}</span>{section.nav}</button>)}
+        {sections.map((section, index) => <button key={section.id} type="button" onClick={() => selectSection(section.id)} aria-current={selectedId === section.id ? 'page' : undefined} className={`hud-link ${selectedId === section.id ? 'hud-link-active' : ''}`}><span>0{index + 1}</span><span className="hud-piece" aria-hidden="true">{section.icon}</span>{section.nav}</button>)}
       </nav>
       <a className="contact-cta" href="mailto:your-email@example.com">CONTACT <span>↗</span></a>
     </header>
