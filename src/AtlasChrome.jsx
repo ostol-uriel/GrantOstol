@@ -33,3 +33,12 @@ export function AtlasHeader({ sections, selectedId, onSelect, onReset }) {
   )
 }
 
+export function AtlasFooter() {
+  return (
+    <div className="scene-footer">
+      <span>CLICK A REGION, DRAG TO ROTATE THE ATLAS, OR SCROLL TO ZOOM</span>
+      <span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span>
+    </div>
+  )
+}
+

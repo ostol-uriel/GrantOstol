@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
-import { AtlasHeader } from './AtlasChrome.jsx'
+import { AtlasFooter, AtlasHeader } from './AtlasChrome.jsx'
 
 const expeditionProjects = [
   {
@@ -218,6 +218,7 @@ export default function App() {
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
       <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />
+      <AtlasFooter />
     </main>
   </div>
 }
