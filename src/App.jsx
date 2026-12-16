@@ -192,6 +192,8 @@ function ContentPanel({ section, project, onSelectProject, onBackToExpeditions, 
 export default function App() {
   const [selectedId, setSelectedId] = useState(null)
   const [selectedProjectId, setSelectedProjectId] = useState(null)
+  const [mapWidth, setMapWidth] = useState(72)
+  const [mapHeight, setMapHeight] = useState(92)
   const selected = sections.find((section) => section.id === selectedId) ?? null
   const selectedProject = expeditionProjects.find((project) => project.id === selectedProjectId) ?? null
   const selectSection = useCallback((id) => {
@@ -208,7 +210,13 @@ export default function App() {
     setSelectedId(null)
   }, [])
 
-  return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
+  return <div
+    className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]"
+    style={{
+      '--map-width': `${mapWidth}vw`,
+      '--map-height': `${mapHeight}vh`,
+    }}
+  >
     <AtlasHeader sections={sections} selectedId={selectedId} onSelect={selectSection} onReset={resetAtlas} />
 
     <main id="overview" className="scene-wrap">
@@ -216,6 +224,32 @@ export default function App() {
       <div className="map-frame">
         <AtlasScene sections={sections} projects={expeditionProjects} selected={selected} activeProject={selectedProject} onSelect={selectSection} onSelectProject={selectProject} onReset={resetAtlas} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
+        <div className="map-size-controls" aria-label="Map size controls">
+          <label>
+            <span>Width</span>
+            <input
+              type="range"
+              min="60"
+              max="100"
+              value={mapWidth}
+              onChange={(event) => setMapWidth(Number(event.target.value))}
+              aria-label="Map width"
+            />
+            <output>{mapWidth}%</output>
+          </label>
+          <label>
+            <span>Height</span>
+            <input
+              type="range"
+              min="60"
+              max="100"
+              value={mapHeight}
+              onChange={(event) => setMapHeight(Number(event.target.value))}
+              aria-label="Map height"
+            />
+            <output>{mapHeight}%</output>
+          </label>
+        </div>
       </div>
       <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />
       <AtlasFooter />

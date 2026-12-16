@@ -196,9 +196,9 @@ button {
 .map-frame {
   position: relative;
   isolation: isolate;
-  width: min(1360px, calc(100vw - 64px));
-  height: calc(100vh - 64px);
-  min-height: 3200px;
+  width: min(var(--map-width), calc(100vw - 64px));
+  height: calc(var(--map-height) - 64px);
+  min-height: 520px;
   flex: 1;
   margin: 1px auto 2px;
   overflow: hidden;
@@ -271,6 +271,43 @@ button {
 .map-stamp strong {
   font: 20px var(--font-display);
   font-weight: 500
+}
+
+.map-size-controls {
+  position: absolute;
+  z-index: 5;
+  bottom: 18px;
+  left: 18px;
+  display: grid;
+  width: 220px;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid rgba(201, 166, 106, .42);
+  background: rgba(35, 30, 38, .88);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .36);
+  backdrop-filter: blur(6px)
+}
+
+.map-size-controls label {
+  display: grid;
+  grid-template-columns: 46px 1fr 34px;
+  align-items: center;
+  gap: 7px;
+  color: #c9b997;
+  font: 7px var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase
+}
+
+.map-size-controls input {
+  width: 100%;
+  accent-color: #c9a66a;
+  cursor: pointer
+}
+
+.map-size-controls output {
+  color: #e4cd9c;
+  text-align: right
 }
 
 .scene-footer {
@@ -545,7 +582,15 @@ button {
   .map-frame {
     height: min(63vh, 590px);
     min-height: 390px;
+    width: 100%;
     margin: 10px auto 11px
+  }
+
+  .map-size-controls {
+    bottom: 10px;
+    left: 10px;
+    width: 190px;
+    padding: 8px 10px
   }
 
   .map-stamp {
