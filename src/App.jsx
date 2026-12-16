@@ -1,6 +1,69 @@
 import { useCallback, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
 
+const expeditionProjects = [
+  {
+    id: 'grasya',
+    title: 'G.R.A.S.Y.A.',
+    label: 'DATABASE MODERNIZATION',
+    description: 'An event-driven PostgreSQL to MongoDB Atlas modernization framework using Kafka, Debezium CDC, and BLAKE3 Merkle tree verification.',
+    technologies: ['PostgreSQL', 'MongoDB Atlas', 'Kafka', 'Debezium CDC', 'BLAKE3'],
+    href: 'https://example.com/grasya',
+    position: [1.8, -4.7],
+    symbol: '⌬',
+  },
+  {
+    id: 'optionpricer',
+    title: 'OptionPricer-engine',
+    label: 'QUANTITATIVE DEVELOPMENT',
+    description: 'An options pricing project. Detailed models, instrument coverage, and validation information are still being added.',
+    technologies: ['Details to be confirmed'],
+    href: 'https://example.com/optionpricer',
+    position: [4.1, -5.2],
+    symbol: '◇',
+  },
+  {
+    id: 'novagio',
+    title: 'Novagio',
+    label: 'COMPILER DESIGN',
+    description: 'A compiler project. The language, parsing approach, and implementation details are still being added.',
+    technologies: ['Details to be confirmed'],
+    href: 'https://example.com/novagio',
+    position: [6.6, -5.2],
+    symbol: '⌘',
+  },
+  {
+    id: 'token-monitoring',
+    title: 'Token Monitoring API',
+    label: 'API MONITORING',
+    description: 'A token usage monitoring project. Implementation details and supported metrics are still being added.',
+    technologies: ['Details to be confirmed'],
+    href: 'https://example.com/token-monitoring',
+    position: [9.1, -4.2],
+    symbol: '≋',
+  },
+  {
+    id: 'mayari',
+    title: 'Mayari',
+    label: 'CHROME EXTENSION',
+    description: 'A Chrome extension that integrates the Canvas REST API to sync courses, rank assignments, and provide browser reminders with local caching.',
+    technologies: ['Chrome Extension', 'Canvas REST API', 'Local Caching'],
+    href: 'https://example.com/mayari',
+    position: [9.7, -2.2],
+    symbol: '◉',
+  },
+  {
+    id: 'tanglaw',
+    title: 'Tanglaw',
+    label: 'FINTECH CONCEPT',
+    description: 'A B2B MSME-to-lender matchmaking and CRM platform concept with auditable loan-status tracking.',
+    technologies: ['Product Design', 'CRM', 'Loan Status Tracking'],
+    href: 'https://example.com/tanglaw',
+    position: [8.8, -0.5],
+    symbol: '⟡',
+  },
+]
+
 const sections = [
   {
     id: 'manila', nav: 'Manila', label: 'MANILA · HOME PORT', position: [0, 0], icon: '♛',
@@ -28,14 +91,7 @@ const sections = [
   {
     id: 'expeditions', nav: 'Expeditions', label: 'THE EXPEDITIONS', position: [5.2, -2.3], icon: '♞',
     title: 'Ideas made tangible.', kicker: '03 / EXPEDITIONS',
-    content: <div className="project-list">
-      <article className="info-card"><span className="mini-label">DATABASE MODERNIZATION · CS EXPO 2026</span><h3>G.R.A.S.Y.A.</h3><p>Event-driven PostgreSQL to MongoDB Atlas modernization using Kafka, Debezium CDC, and BLAKE3 Merkle tree verification. Designed the Merkle logic and a dashboard/HITL workflow for row-level integrity across datasets up to 50,000 rows.</p></article>
-      <article className="info-card"><span className="mini-label">QUANTITATIVE DEVELOPMENT</span><h3>OptionPricer-engine</h3><p>Project entry ready for your model, instrument coverage, and validation details.</p></article>
-      <article className="info-card"><span className="mini-label">COMPILER DESIGN</span><h3>Novagio compiler</h3><p>Project entry ready for the language, parsing approach, and implementation details.</p></article>
-      <article className="info-card"><span className="mini-label">PUBLISHED · CHROME WEB STORE</span><h3>Mayari</h3><p>Chrome extension integrating the Canvas REST API to sync courses, rank assignments, and provide browser reminders with local caching.</p></article>
-      <article className="info-card"><span className="mini-label">FINTECH · PHILIPPINE STARTUP CHALLENGE XI</span><h3>Tanglaw</h3><p>Led a three-member team designing a B2B MSME-to-lender matchmaking and CRM platform concept with auditable loan-status tracking.</p></article>
-      <article className="info-card"><span className="mini-label">AGRITECH · DESIGN THINKING SUMMIT</span><h3>Ginhawa</h3><p>Farmer-to-consumer marketplace concept with pricing tools, surplus redistribution, and crop-demand forecasting with Filipino dialect NLP support.</p></article>
-    </div>,
+    content: null,
   },
   {
     id: 'instruments', nav: 'Instrument Room', label: 'THE INSTRUMENT ROOM', position: [-4.8, -1.2], icon: '♝',
@@ -77,20 +133,79 @@ const sections = [
   },
 ]
 
-function ContentPanel({ section, onClose, visible }) {
+function ExpeditionOverview({ onSelectProject }) {
+  return <div className="project-overview">
+    <p className="panel-lead">Choose a project destination to explore the work in more detail.</p>
+    <div className="project-grid" aria-label="Expedition projects">
+      {expeditionProjects.map((project) => (
+        <article className="project-card" key={project.id}>
+          <span className="project-symbol" aria-hidden="true">{project.symbol}</span>
+          <span className="mini-label">{project.label}</span>
+          <h3>{project.title}</h3>
+          <p>{project.description}</p>
+          <div className="project-actions">
+            <button type="button" onClick={() => onSelectProject(project.id)}>Explore project <span aria-hidden="true">→</span></button>
+            <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} project`}><span>View project</span><span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+}
+
+function ExpeditionProjectDetail({ project, onBack }) {
+  return <div className="project-detail">
+    <button type="button" className="project-back" onClick={onBack}><span aria-hidden="true">←</span> Back to Expeditions</button>
+    <div className="project-detail-heading">
+      <span className="project-detail-symbol" aria-hidden="true">{project.symbol}</span>
+      <div><span className="mini-label">{project.label}</span><h3>{project.title}</h3></div>
+    </div>
+    <p className="panel-lead">{project.description}</p>
+    <div className="project-tech">
+      <span className="mini-label">TECHNOLOGIES</span>
+      <div>{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+    </div>
+    <a className="project-detail-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} project`}>
+      View project <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+}
+
+function ContentPanel({ section, project, onSelectProject, onBackToExpeditions, onClose, visible }) {
   if (!section) return null
+  const panelTitle = project?.title ?? section.title
+  const panelKicker = project?.label ?? section.kicker
+  const content = section.id === 'expeditions'
+    ? project
+      ? <ExpeditionProjectDetail project={project} onBack={onBackToExpeditions} />
+      : <ExpeditionOverview onSelectProject={onSelectProject} />
+    : section.content
+
   return <aside className={`content-panel ${section.id === 'manila' ? 'content-panel-home' : ''} ${visible ? 'panel-visible' : ''}`} aria-labelledby="panel-title" aria-live="polite">
-    <div className="panel-header"><div><span className="panel-kicker">{section.kicker}</span><h2 id="panel-title">{section.title}</h2></div><button type="button" className="close-button" onClick={onClose} aria-label="Back to atlas overview">×</button></div>
-    <div className="panel-scroll">{section.content}</div>
+    <div className="panel-header"><div><span className="panel-kicker">{panelKicker}</span><h2 id="panel-title">{panelTitle}</h2></div><button type="button" className="close-button" onClick={onClose} aria-label="Back to atlas overview">×</button></div>
+    <div className="panel-scroll">{content}</div>
     <div className="panel-footer"><span><i /> GRANT OSTOL · MANILA</span><button type="button" onClick={onClose}>BACK TO OVERVIEW <b>↙</b></button></div>
   </aside>
 }
 
 export default function App() {
   const [selectedId, setSelectedId] = useState(null)
+  const [selectedProjectId, setSelectedProjectId] = useState(null)
   const selected = sections.find((section) => section.id === selectedId) ?? null
-  const selectSection = useCallback((id) => setSelectedId(id), [])
-  const resetAtlas = useCallback(() => setSelectedId(null), [])
+  const selectedProject = expeditionProjects.find((project) => project.id === selectedProjectId) ?? null
+  const selectSection = useCallback((id) => {
+    setSelectedProjectId(null)
+    setSelectedId(id)
+  }, [])
+  const selectProject = useCallback((id) => {
+    setSelectedId('expeditions')
+    setSelectedProjectId(id)
+  }, [])
+  const backToExpeditions = useCallback(() => setSelectedProjectId(null), [])
+  const resetAtlas = useCallback(() => {
+    setSelectedProjectId(null)
+    setSelectedId(null)
+  }, [])
 
   return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
     <header className="hud-bar">
@@ -104,10 +219,10 @@ export default function App() {
     <main id="overview" className="scene-wrap">
       <div className="scene-caption"><h1>Charting a path through <em>ideas.</em></h1></div>
       <div className="map-frame">
-        <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onReset={resetAtlas} />
+        <AtlasScene sections={sections} projects={expeditionProjects} selected={selected} activeProject={selectedProject} onSelect={selectSection} onSelectProject={selectProject} onReset={resetAtlas} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
-      <ContentPanel section={selected} visible={Boolean(selected)} onClose={resetAtlas} />
+      <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />
       <div className="scene-footer"><span>CLICK A REGION, DRAG TO ROTATE THE ATLAS, OR SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
     </main>
   </div>

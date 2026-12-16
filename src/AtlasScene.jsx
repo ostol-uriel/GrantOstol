@@ -79,6 +79,25 @@ function Routes() {
   return <>{trailPoints.map((points, i) => <Line key={i} points={points} color="#9b7657" lineWidth={1.1} transparent opacity={0.72} />)}</>
 }
 
+function ProjectRoutes({ projects }) {
+  const routes = useMemo(() => projects.map((project) => {
+    const [x, z] = project.position
+    const midX = 5.2 + (x - 5.2) * 0.48
+    const midZ = -2.3 + (z + 2.3) * 0.48
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(5.2, 0.34, -2.3),
+      new THREE.Vector3(midX - 0.45, 0.34, midZ + 0.35),
+      new THREE.Vector3(midX + 0.35, 0.34, midZ - 0.25),
+      new THREE.Vector3(x, 0.34, z),
+    ], false, 'catmullrom', 0.35)
+    return curve.getPoints(20)
+  }), [projects])
+
+  return <>{routes.map((points, index) => (
+    <Line key={projects[index].id} points={points} color="#78968e" lineWidth={0.8} transparent opacity={0.52} raycast={() => null} />
+  ))}</>
+}
+
 function Compass() {
   return <group position={[-9.6, 0.42, 4.8]}>
     <mesh rotation={[-Math.PI/2, 0, 0]}><circleGeometry args={[0.72, 12]} /><meshStandardMaterial color="#443641" metalness={0.35} roughness={0.56} /></mesh>
@@ -377,17 +396,79 @@ function ChessMarker({ section, selected, onSelect }) {
   </group>
 }
 
-function CameraRig({ selected, controlsRef }) {
+function ProjectMarker({ project, selected, onSelect }) {
+  const [x, z] = project.position
+  const marker = useRef()
+  const glow = useRef()
+  const { invalidate } = useThree()
+
+  useEffect(() => invalidate(), [selected, invalidate])
+
+  useFrame((_, delta) => {
+    if (!marker.current) return
+
+    const targetY = selected ? 0.18 : 0
+    marker.current.position.y = THREE.MathUtils.damp(marker.current.position.y, targetY, 8, delta)
+
+    if (glow.current) {
+      glow.current.emissiveIntensity = THREE.MathUtils.damp(
+        glow.current.emissiveIntensity,
+        selected ? 0.68 : 0.12,
+        8,
+        delta,
+      )
+    }
+
+    if (Math.abs(marker.current.position.y - targetY) > 0.003) invalidate()
+  })
+
+  return <group position={[x, 0.42, z]} onClick={(event) => { event.stopPropagation(); onSelect(project.id) }} onPointerOver={(event) => { event.stopPropagation(); document.body.style.cursor = 'pointer' }} onPointerOut={() => { document.body.style.cursor = 'auto' }}>
+    <mesh position={[0, 0.02, 0]} castShadow receiveShadow>
+      <cylinderGeometry args={[0.62, 0.78, 0.14, 6]} />
+      <meshStandardMaterial color="#9b8b70" roughness={0.82} metalness={0.08} />
+    </mesh>
+    <mesh position={[0, 0.5, 0]} castShadow>
+      <cylinderGeometry args={[0.52, 0.52, 1.1, 8]} />
+      <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+    </mesh>
+    <group ref={marker}>
+      <mesh position={[0, 0.12, 0]} castShadow>
+        <cylinderGeometry args={[0.24, 0.31, 0.18, 6]} />
+        <meshStandardMaterial color="#d9c99f" roughness={0.48} metalness={0.24} />
+      </mesh>
+      <mesh position={[0, 0.42, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+        <octahedronGeometry args={[0.22, 0]} />
+        <meshStandardMaterial ref={glow} color={selected ? '#e7ca87' : '#78968e'} emissive="#c9a66a" emissiveIntensity={0.12} roughness={0.38} metalness={0.42} />
+      </mesh>
+      <mesh position={[0, 0.13, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.36, 0.028, 5, 12]} />
+        <meshStandardMaterial color="#c9a66a" emissive="#c9a66a" emissiveIntensity={selected ? 0.58 : 0.08} metalness={0.72} roughness={0.3} />
+      </mesh>
+    </group>
+    <Html position={[0, 0.88, 0]} center distanceFactor={12} zIndexRange={[40, 0]}>
+      <button type="button" className={`project-marker-label ${selected ? 'project-marker-label-active' : ''}`} aria-label={`Open ${project.title}`} onClick={(event) => { event.stopPropagation(); onSelect(project.id) }}>
+        <span aria-hidden="true">{project.symbol}</span>
+        {project.title}
+      </button>
+    </Html>
+  </group>
+}
+
+function CameraRig({ selected, activeProject, controlsRef }) {
   const { camera, invalidate, size } = useThree()
   const lookAt = useRef(new THREE.Vector3(0, 0, 0))
   const settledKey = useRef(null)
-  const key = selected?.id ?? 'overview'
+  const key = activeProject?.id ?? selected?.id ?? 'overview'
   const mobile = size.width < 680
   const destination = useMemo(() => {
     if (!selected) return { position: mobile ? [0, 31, 36] : [0, 15, 21], target: [0, 0, 0] }
+    if (activeProject) {
+      const [x, z] = activeProject.position
+      return { position: mobile ? [x + 0.35, 6.1, z + 7.4] : [x + 0.15, 4.7, z + 5.8], target: [x, 0.24, z] }
+    }
     const [x, z] = selected.position
     return { position: mobile ? [x + 0.4, 8.3, z + 10.8] : [x + 0.15, 6.3, z + 8.2], target: [x, 0.15, z] }
-  }, [selected, mobile])
+  }, [selected, activeProject, mobile])
   const goalPosition = useMemo(() => new THREE.Vector3(...destination.position), [destination])
   const goalTarget = useMemo(() => new THREE.Vector3(...destination.target), [destination])
 
@@ -426,7 +507,7 @@ function CameraRig({ selected, controlsRef }) {
   return null
 }
 
-function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
+function AtlasWorld({ sections, projects, selected, activeProject, onSelect, onSelectProject, controlsRef, cameraRef }) {
   const { camera } = useThree()
 
   useEffect(() => {
@@ -455,7 +536,7 @@ function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
     <hemisphereLight args={['#f0dfc0', '#322733', 1.0]} />
     <directionalLight castShadow position={[-7, 14, 8]} intensity={2.4} color="#ffe4b6" shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={12} shadow-camera-bottom={-12} />
     <pointLight position={[8, 6, -3]} intensity={1.2} color="#7da39b" distance={24} />
-    <CameraRig selected={selected} controlsRef={controlsRef} />
+    <CameraRig selected={selected} activeProject={activeProject} controlsRef={controlsRef} />
     <OrbitControls
       ref={controlsRef}
       makeDefault
@@ -470,20 +551,24 @@ function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
       maxPolarAngle={Math.PI / 2.08}
     />
     <group>
-      <RoundedBox args={[23.2, 0.58, 13.7]} radius={0.28} smoothness={2} position={[0, -0.12, 0]} castShadow receiveShadow><meshStandardMaterial color="#3c3038" metalness={0.48} roughness={0.4} /></RoundedBox>
-      <mesh position={[0, 0.185, 0]} rotation={[-Math.PI/2, 0, 0]} receiveShadow onClick={selectClosestRegion}><planeGeometry args={[22.65, 13.15]} /><meshStandardMaterial color="#5d4b49" metalness={0.13} roughness={0.82} /></mesh>
+      <RoundedBox args={[29.2, 0.58, 17.2]} radius={0.32} smoothness={2} position={[0, -0.12, 0]} castShadow receiveShadow><meshStandardMaterial color="#3c3038" metalness={0.48} roughness={0.4} /></RoundedBox>
+      <mesh position={[0, 0.185, 0]} rotation={[-Math.PI/2, 0, 0]} receiveShadow onClick={selectClosestRegion}><planeGeometry args={[28.65, 16.65]} /><meshStandardMaterial color="#5d4b49" metalness={0.13} roughness={0.82} /></mesh>
       <MapGrid />
       {LAND.map((region) => <Landmass key={region.name} region={region} selected={selected?.id === region.sectionId} onMapSelect={selectClosestRegion} />)}
       <Routes />
+      <ProjectRoutes projects={projects} />
       <Compass />
       {sections.map((section) => <ChessMarker key={section.id} section={section} selected={selected?.id === section.id} onSelect={onSelect} />)}
+      {projects.map((project) => (
+        <ProjectMarker key={project.id} project={project} selected={activeProject?.id === project.id} onSelect={onSelectProject} />
+      ))}
       <Dust />
       <ContactShadows position={[0, -0.02, 0]} opacity={0.3} scale={26} blur={2.4} far={11} resolution={256} />
     </group>
   </>
 }
 
-export default function AtlasScene({ sections, selected, onSelect, onReset }) {
+export default function AtlasScene({ sections, projects, selected, activeProject, onSelect, onSelectProject, onReset }) {
   const controlsRef = useRef()
   const cameraRef = useRef()
   const canvasRef = useRef()
@@ -531,8 +616,11 @@ export default function AtlasScene({ sections, selected, onSelect, onReset }) {
   >
     <AtlasWorld
       sections={sections}
+      projects={projects}
       selected={selected}
+      activeProject={activeProject}
       onSelect={onSelect}
+      onSelectProject={onSelectProject}
       controlsRef={controlsRef}
       cameraRef={cameraRef}
     />
