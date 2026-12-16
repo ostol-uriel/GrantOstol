@@ -51,11 +51,11 @@ function Landmass({ region, selected, onMapSelect }) {
 function MapGrid() {
   const lines = useMemo(() => {
     const paths = []
-    for (let z = -5; z <= 5; z += 2) paths.push([[-10.8, 0.205, z], [10.8, 0.205, z]])
-    for (let x = -10; x <= 10; x += 3) paths.push([[x, 0.205, -5.7], [x, 0.205, 5.7]])
+    for (let z = -8; z <= 8; z += 2) paths.push([[-14.2, 0.205, z], [14.2, 0.205, z]])
+    for (let x = -14; x <= 14; x += 2) paths.push([[x, 0.205, -8.4], [x, 0.205, 8.4]])
     return paths
   }, [])
-  return <>{lines.map((points, i) => <Line key={i} points={points} color="#8a7862" lineWidth={0.45} transparent opacity={0.2} />)}</>
+  return <>{lines.map((points, i) => <Line key={i} points={points} color="#9c8969" lineWidth={0.55} transparent opacity={0.28} raycast={() => null} />)}</>
 }
 
 function Routes() {
