@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
 
 const sections = [
@@ -86,50 +86,6 @@ function ContentPanel({ section, onClose, visible }) {
   </aside>
 }
 
-function ConstellationBackground() {
-  const videoRef = useRef(null)
-  const [reducedMotion, setReducedMotion] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const handleChange = ({ matches }) => setReducedMotion(matches)
-
-    mediaQuery.addEventListener('change', handleChange)
-    return () => mediaQuery.removeEventListener('change', handleChange)
-  }, [])
-
-  useEffect(() => {
-    const video = videoRef.current
-    if (!video) return
-
-    if (reducedMotion) {
-      video.pause()
-      video.currentTime = 0
-      return
-    }
-
-    video.play().catch((error) => {
-      console.warn('Constellation background could not autoplay.', error)
-    })
-  }, [reducedMotion])
-
-  return (
-    <video
-      ref={videoRef}
-      className={`constellation-background ${reducedMotion ? 'constellation-background-static' : ''}`}
-      src="/constellation-bg.mp4"
-      muted
-      loop
-      playsInline
-      autoPlay={!reducedMotion}
-      aria-hidden="true"
-      tabIndex={-1}
-    />
-  )
-}
-
 export default function App() {
   const [selectedId, setSelectedId] = useState(null)
   const selected = sections.find((section) => section.id === selectedId) ?? null
@@ -138,22 +94,21 @@ export default function App() {
 
   return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
     <header className="hud-bar">
+      <span className="header-overline">A CATALOG OF SYSTEMS & EXPLORATION</span>
       <a className="wordmark" href="#overview" onClick={(event) => { event.preventDefault(); resetAtlas() }} aria-label="Return to atlas overview"><span className="brand-seal">GO</span><span>GRANT OSTOL <small>· ATLAS</small></span></a>
       <nav className="hud-nav" aria-label="Portfolio regions">
         {sections.map((section, index) => <button key={section.id} type="button" onClick={() => selectSection(section.id)} aria-current={selectedId === section.id ? 'page' : undefined} className={`hud-link ${selectedId === section.id ? 'hud-link-active' : ''}`}><span>0{index + 1}</span><span className="hud-piece" aria-hidden="true">{section.icon}</span>{section.nav}</button>)}
       </nav>
-      <a className="contact-cta" href="mailto:your-email@example.com">CONTACT <span>↗</span></a>
     </header>
 
     <main id="overview" className="scene-wrap">
-      <div className="scene-caption"><span className="overline">A FICTIONAL ATLAS OF WORK & CURIOSITY</span><h1>Charting a path through <em>ideas.</em></h1><p>Click a region, drag to rotate the atlas, or scroll to zoom.</p></div>
+      <div className="scene-caption"><h1>Charting a path through <em>ideas.</em></h1></div>
       <div className="map-frame">
-        <ConstellationBackground />
         <AtlasScene sections={sections} selected={selected} onSelect={selectSection} onReset={resetAtlas} />
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
       <ContentPanel section={selected} visible={Boolean(selected)} onClose={resetAtlas} />
-      <div className="scene-footer"><span>CLICK MAP TO EXPLORE · DRAG TO ROTATE · SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
+      <div className="scene-footer"><span>CLICK A REGION, DRAG TO ROTATE THE ATLAS, OR SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
     </main>
   </div>
 }

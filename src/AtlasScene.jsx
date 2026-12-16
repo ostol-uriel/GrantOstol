@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { ContactShadows, Html, Line, OrbitControls, RoundedBox } from '@react-three/drei'
 import * as THREE from 'three'
@@ -102,6 +102,116 @@ function Dust() {
   }, [])
   useEffect(() => () => geometry.dispose(), [geometry])
   return <points geometry={geometry}><pointsMaterial color="#f1dfb9" size={0.035} transparent opacity={0.35} sizeAttenuation depthWrite={false} /></points>
+}
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const handleChange = ({ matches }) => setReduced(matches)
+    mediaQuery.addEventListener('change', handleChange)
+    return () => mediaQuery.removeEventListener('change', handleChange)
+  }, [])
+
+  return reduced
+}
+
+function CelestialBackdrop() {
+  const { size } = useThree()
+  const reducedMotion = usePrefersReducedMotion()
+  const mobile = size.width < 680
+  const { starFields, constellationGeometry } = useMemo(() => {
+    let seed = 0x5a17c9
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0
+      return seed / 4294967296
+    }
+
+    const palette = ['#eadcc1', '#c9a66a', '#78968e']
+    const makeStarField = (count, radiusMin, radiusMax) => {
+      const positions = []
+      const colors = []
+
+      for (let i = 0; i < count; i += 1) {
+        const phi = Math.acos(1 - 2 * random())
+        const theta = 2 * Math.PI * random()
+        const radius = radiusMin + random() * (radiusMax - radiusMin)
+        positions.push(
+          radius * Math.sin(phi) * Math.cos(theta),
+          radius * Math.cos(phi),
+          radius * Math.sin(phi) * Math.sin(theta),
+        )
+
+        const color = new THREE.Color(palette[Math.floor(random() * palette.length)])
+        const brightness = 0.66 + random() * 0.34
+        colors.push(color.r * brightness, color.g * brightness, color.b * brightness)
+      }
+
+      const geometry = new THREE.BufferGeometry()
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+      return geometry
+    }
+
+    const constellations = [
+      [[-27, 17, -38], [-22, 21, -42], [-17, 18, -39], [-13, 24, -43]],
+      [[27, 14, -35], [31, 19, -39], [36, 16, -34]],
+      [[-31, 10, 30], [-26, 15, 34], [-21, 12, 37]],
+      [[24, 9, 34], [28, 14, 38], [34, 11, 33]],
+    ]
+    const linePositions = []
+    constellations.forEach((points) => {
+      for (let i = 0; i < points.length - 1; i += 1) {
+        linePositions.push(...points[i], ...points[i + 1])
+      }
+    })
+
+    const lines = new THREE.BufferGeometry()
+    lines.setAttribute('position', new THREE.Float32BufferAttribute(linePositions, 3))
+
+    const count = mobile ? 48 : 96
+    return {
+      starFields: [
+        { geometry: makeStarField(Math.round(count * 0.55), 58, 78), size: 0.035, opacity: 0.25 },
+        { geometry: makeStarField(Math.round(count * 0.3), 46, 58), size: 0.052, opacity: 0.34 },
+        { geometry: makeStarField(Math.round(count * 0.15), 38, 46), size: 0.068, opacity: 0.28 },
+      ],
+      constellationGeometry: lines,
+    }
+  }, [mobile])
+
+  useEffect(() => () => {
+    starFields.forEach(({ geometry }) => geometry.dispose())
+    constellationGeometry.dispose()
+  }, [starFields, constellationGeometry])
+
+  return <group>
+    {starFields.map(({ geometry, size, opacity }, index) => (
+      <points key={index} geometry={geometry} raycast={() => null}>
+        <pointsMaterial
+          vertexColors
+          size={size}
+          transparent
+          opacity={reducedMotion ? opacity * 0.55 : opacity}
+          sizeAttenuation
+          depthWrite={false}
+          fog={false}
+        />
+      </points>
+    ))}
+    <lineSegments geometry={constellationGeometry} raycast={() => null}>
+      <lineBasicMaterial
+        color="#78968e"
+        transparent
+        opacity={reducedMotion ? 0.08 : mobile ? 0.12 : 0.18}
+        depthWrite={false}
+        fog={false}
+      />
+    </lineSegments>
+  </group>
 }
 
 function ChessBase() {
@@ -340,6 +450,7 @@ function AtlasWorld({ sections, selected, onSelect, controlsRef, cameraRef }) {
 
   return <>
     <fog attach="fog" args={['#29242c', 28, 62]} />
+    <CelestialBackdrop />
     <ambientLight intensity={0.78} color="#eadcc1" />
     <hemisphereLight args={['#f0dfc0', '#322733', 1.0]} />
     <directionalLight castShadow position={[-7, 14, 8]} intensity={2.4} color="#ffe4b6" shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={12} shadow-camera-bottom={-12} />
