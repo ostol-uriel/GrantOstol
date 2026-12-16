@@ -194,8 +194,17 @@ export default function App() {
   const [selectedProjectId, setSelectedProjectId] = useState(null)
   const [mapWidth, setMapWidth] = useState(72)
   const [mapHeight, setMapHeight] = useState(92)
+  const [mapControlsOpen, setMapControlsOpen] = useState(false)
   const selected = sections.find((section) => section.id === selectedId) ?? null
   const selectedProject = expeditionProjects.find((project) => project.id === selectedProjectId) ?? null
+  const selectedSectionIndex = sections.findIndex((section) => section.id === selectedId)
+  const selectedProjectIndex = expeditionProjects.findIndex((project) => project.id === selectedProjectId)
+  const fieldNoteNumber = selectedProjectIndex >= 0
+    ? `P${String(selectedProjectIndex + 1).padStart(2, '0')}`
+    : selectedSectionIndex >= 0
+      ? String(selectedSectionIndex + 1).padStart(2, '0')
+      : '01'
+  const fieldNoteLabel = selectedProject?.title ?? selected?.label ?? 'MANILA · PH'
   const selectSection = useCallback((id) => {
     setSelectedProjectId(null)
     setSelectedId(id)
@@ -223,32 +232,44 @@ export default function App() {
       <div className="scene-caption"><h1>Charting a path through <em>ideas.</em></h1></div>
       <div className="map-frame">
         <AtlasScene sections={sections} projects={expeditionProjects} selected={selected} activeProject={selectedProject} onSelect={selectSection} onSelectProject={selectProject} onReset={resetAtlas} />
-        <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
-        <div className="map-size-controls" aria-label="Map size controls">
-          <label>
-            <span>Width</span>
-            <input
-              type="range"
-              min="60"
-              max="100"
-              value={mapWidth}
-              onChange={(event) => setMapWidth(Number(event.target.value))}
-              aria-label="Map width"
-            />
-            <output>{mapWidth}%</output>
-          </label>
-          <label>
-            <span>Height</span>
-            <input
-              type="range"
-              min="60"
-              max="100"
-              value={mapHeight}
-              onChange={(event) => setMapHeight(Number(event.target.value))}
-              aria-label="Map height"
-            />
-            <output>{mapHeight}%</output>
-          </label>
+        <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>{fieldNoteNumber}</strong><small>{fieldNoteLabel}</small></div>
+        <div className={`map-size-controls ${mapControlsOpen ? 'map-size-controls-open' : ''}`}>
+          <button
+            type="button"
+            className="map-size-toggle"
+            onClick={() => setMapControlsOpen((open) => !open)}
+            aria-expanded={mapControlsOpen}
+            aria-controls="map-size-panel"
+            aria-label={mapControlsOpen ? 'Hide map size controls' : 'Show map size controls'}
+          >
+            <span aria-hidden="true">✥</span>
+          </button>
+          <div id="map-size-panel" className="map-size-panel" aria-label="Map size controls">
+            <label>
+              <span>Width</span>
+              <input
+                type="range"
+                min="60"
+                max="100"
+                value={mapWidth}
+                onChange={(event) => setMapWidth(Number(event.target.value))}
+                aria-label="Map width"
+              />
+              <output>{mapWidth}%</output>
+            </label>
+            <label>
+              <span>Height</span>
+              <input
+                type="range"
+                min="60"
+                max="100"
+                value={mapHeight}
+                onChange={(event) => setMapHeight(Number(event.target.value))}
+                aria-label="Map height"
+              />
+              <output>{mapHeight}%</output>
+            </label>
+          </div>
         </div>
       </div>
       <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />

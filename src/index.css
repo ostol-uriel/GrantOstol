@@ -278,14 +278,54 @@ button {
   z-index: 5;
   bottom: 18px;
   left: 18px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px
+}
+
+.map-size-toggle {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(201, 166, 106, .58);
+  border-radius: 50%;
+  background: rgba(35, 30, 38, .92);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .36), inset 0 0 0 4px rgba(201, 166, 106, .08);
+  color: #dfc58d;
+  font: 18px var(--font-display);
+  cursor: pointer
+}
+
+.map-size-toggle:hover,
+.map-size-toggle:focus-visible,
+.map-size-controls-open .map-size-toggle {
+  border-color: #d8b978;
+  background: #4b3a40;
+  color: #f2dfb5;
+  outline: none
+}
+
+.map-size-panel {
   display: grid;
   width: 220px;
   gap: 7px;
   padding: 10px 12px;
   border: 1px solid rgba(201, 166, 106, .42);
-  background: rgba(35, 30, 38, .88);
+  background: rgba(35, 30, 38, .92);
   box-shadow: 0 8px 24px rgba(0, 0, 0, .36);
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
   backdrop-filter: blur(6px)
+}
+
+.map-size-controls-open .map-size-panel {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto
 }
 
 .map-size-controls label {
@@ -589,6 +629,15 @@ button {
   .map-size-controls {
     bottom: 10px;
     left: 10px;
+  }
+
+  .map-size-toggle {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px
+  }
+
+  .map-size-panel {
     width: 190px;
     padding: 8px 10px
   }
