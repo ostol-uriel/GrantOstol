@@ -124,12 +124,11 @@ const sections = [
       <div className="stack-card">
         <span className="mini-label">CONTACT CHANNELS</span>
         <div className="contact-links">
-          <a href="mailto:your-email@example.com" aria-label="Email placeholder">Email <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/ostol-uriel" target="_blank" rel="noreferrer" aria-label="GitHub profile placeholder">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="www.linkedin.com/in/grant-ostol-6708b1247" target="_blank" rel="noreferrer" aria-label="LinkedIn profile placeholder">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="mailto:ostolgrant23@gmail.com" aria-label="Email ostolgrant23@gmail.com">Email <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ostol-uriel" target="_blank" rel="noopener noreferrer" aria-label="Grant Ostol on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/grant-ostol-6708b1247" target="_blank" rel="noopener noreferrer" aria-label="Grant Ostol on LinkedIn">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <p className="section-note">These links are placeholders and can be replaced with your real contact details before publishing.</p>
     </div>,
   },
 ]
@@ -191,9 +190,26 @@ function ContentPanel({ section, project, onSelectProject, onBackToExpeditions, 
 
 function PortraitDialog({ open, onClose }) {
   const closeButtonRef = useRef(null)
+  const dialogRef = useRef(null)
+  const dragRef = useRef(null)
+  const [isMounted, setIsMounted] = useState(open)
+  const [isVisible, setIsVisible] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
-    if (!open) return undefined
+    if (open) {
+      setIsMounted(true)
+      const animationFrame = requestAnimationFrame(() => setIsVisible(true))
+      return () => cancelAnimationFrame(animationFrame)
+    }
+
+    setIsVisible(false)
+    return undefined
+  }, [open])
+
+  useEffect(() => {
+    if (!open || !isMounted) return undefined
 
     const previouslyFocused = document.activeElement
     closeButtonRef.current?.focus()
@@ -211,19 +227,77 @@ function PortraitDialog({ open, onClose }) {
         previouslyFocused.focus()
       }
     }
-  }, [open, onClose])
+  }, [open, isMounted, onClose])
 
-  if (!open) return null
+  const handlePointerDown = (event) => {
+    if (event.button !== 0 || (event.target instanceof Element && event.target.closest('button'))) return
+    const rect = dialogRef.current?.getBoundingClientRect()
+    if (!rect) return
 
-  return <div className="portrait-dialog-backdrop">
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: dragOffset.x,
+      offsetY: dragOffset.y,
+      left: rect.left - dragOffset.x,
+      right: rect.right - dragOffset.x,
+      top: rect.top - dragOffset.y,
+      bottom: rect.bottom - dragOffset.y,
+    }
+    setIsDragging(true)
+    event.currentTarget.setPointerCapture(event.pointerId)
+  }
+
+  const handlePointerMove = (event) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+
+    const x = drag.offsetX + event.clientX - drag.startX
+    const y = drag.offsetY + event.clientY - drag.startY
+    setDragOffset({
+      x: Math.min(Math.max(x, 16 - drag.left), window.innerWidth - 16 - drag.right),
+      y: Math.min(Math.max(y, 16 - drag.top), window.innerHeight - 16 - drag.bottom),
+    })
+  }
+
+  const finishDrag = () => {
+    dragRef.current = null
+    setIsDragging(false)
+  }
+
+  const handleTransitionEnd = (event) => {
+    if (event.target === event.currentTarget && event.propertyName === 'opacity' && !open) {
+      setIsMounted(false)
+    }
+  }
+
+  if (!isMounted) return null
+
+  return <div
+    className={`portrait-dialog-backdrop ${isVisible ? 'portrait-dialog-open' : ''} ${isDragging ? 'portrait-dialog-dragging' : ''}`}
+    aria-hidden={!open}
+    onTransitionEnd={handleTransitionEnd}
+    style={{
+      '--portrait-drag-x': `${dragOffset.x}px`,
+      '--portrait-drag-y': `${dragOffset.y}px`,
+    }}
+  >
     <section
+      ref={dialogRef}
       className="portrait-dialog"
       role="dialog"
       aria-modal="false"
       aria-labelledby="portrait-dialog-title"
       aria-describedby="portrait-dialog-description"
     >
-      <header className="portrait-dialog-header">
+      <header
+        className="portrait-dialog-header"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+      >
         <div><span className="mini-label">MANILA · HOME PORT</span><h2 id="portrait-dialog-title">Grant Gabriell Ostol</h2></div>
         <button ref={closeButtonRef} type="button" className="close-button" onClick={onClose} aria-label="Close portrait popup">×</button>
       </header>

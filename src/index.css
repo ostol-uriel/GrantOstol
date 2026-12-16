@@ -1122,7 +1122,13 @@ button {
   position: fixed;
   z-index: 20;
   inset: 0;
-  pointer-events: none
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .24s ease
+}
+
+.portrait-dialog-backdrop.portrait-dialog-open {
+  opacity: 1
 }
 
 .portrait-dialog {
@@ -1136,8 +1142,20 @@ button {
   border: 1px solid rgba(218, 184, 120, .72);
   background: linear-gradient(145deg, #39303a, #211e25);
   box-shadow: 0 20px 54px rgba(0, 0, 0, .54), inset 0 0 0 5px rgba(210, 187, 145, .045);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(var(--portrait-drag-x, 0px), calc(-50% + var(--portrait-drag-y, 0px))) scale(.96);
+  transition: opacity .24s ease, transform .24s cubic-bezier(.2, .7, .25, 1)
+}
+
+.portrait-dialog-open .portrait-dialog {
+  opacity: 1;
   pointer-events: auto;
-  transform: translateY(-50%)
+  transform: translate(var(--portrait-drag-x, 0px), calc(-50% + var(--portrait-drag-y, 0px))) scale(1)
+}
+
+.portrait-dialog-dragging .portrait-dialog {
+  transition: opacity .24s ease
 }
 
 .portrait-dialog-header {
@@ -1145,7 +1163,14 @@ button {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 18px
+  margin-bottom: 18px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none
+}
+
+.portrait-dialog-header:active {
+  cursor: grabbing
 }
 
 .portrait-dialog-header h2 {
@@ -1156,8 +1181,7 @@ button {
 
 .portrait-image-frame {
   display: grid;
-  height: min(44vh, 420px);
-  min-height: 300px;
+  aspect-ratio: 4 / 5;
   place-items: center;
   overflow: hidden;
   border: 1px dashed rgba(218, 184, 120, .62);
@@ -1171,7 +1195,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 54%;
-  transform: scale(1.35);
+  transform: translateY(20px) scale(1.40);
   transform-origin: center 58%
 }
 
@@ -1218,16 +1242,20 @@ button {
   }
 
   .portrait-dialog {
-    top: 0;
+    top: 50%;
     right: 16px;
-    bottom: 0;
+    bottom: auto;
     left: 16px;
     display: flex;
     width: auto;
     max-height: 100%;
     flex-direction: column;
     padding: 10px 12px;
-    transform: none
+    transform: translate(var(--portrait-drag-x, 0px), calc(-50% + var(--portrait-drag-y, 0px))) scale(.96)
+  }
+
+  .portrait-dialog-open .portrait-dialog {
+    transform: translate(var(--portrait-drag-x, 0px), calc(-50% + var(--portrait-drag-y, 0px))) scale(1)
   }
 
   .portrait-dialog-header {
@@ -1241,13 +1269,26 @@ button {
 
   .portrait-image-frame {
     min-height: 0;
-    flex: 1 1 auto;
-    height: auto
+    flex: 0 0 auto
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    .portrait-dialog-backdrop,
+    .portrait-dialog {
+      transition-duration: .01ms
+    }
   }
 
   .portrait-dialog-note {
     flex: 0 0 auto;
     margin-top: 6px;
     font-size: 10px
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .portrait-dialog-backdrop,
+  .portrait-dialog {
+    transition-duration: .01ms
   }
 }
