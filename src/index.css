@@ -161,10 +161,11 @@ button {
   min-height: 100%;
   flex-direction: column;
   align-items: center;
-  padding: 68px 32px 4px
+  padding: 92px 32px 18px
 }
 
 .scene-caption {
+  margin-bottom: 14px;
   z-index: 2;
   text-align: center
 }
@@ -353,6 +354,7 @@ button {
 .scene-footer {
   display: flex;
   width: min(1360px, calc(100vw - 64px));
+  margin-top: 16px;
   justify-content: space-between;
   color: #9e927c;
   font: 7px var(--font-mono);
@@ -547,7 +549,7 @@ button {
   }
 
   .scene-wrap {
-    padding-top: 126px
+    padding-top: 142px
   }
 
   .content-panel {
@@ -606,7 +608,7 @@ button {
   }
 
   .scene-wrap {
-    padding: 116px 12px 22px
+    padding: 132px 12px 24px
   }
 
   .scene-caption h1 {
