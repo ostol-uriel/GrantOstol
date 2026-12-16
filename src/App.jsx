@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
+import { AtlasFooter, AtlasHeader } from './AtlasChrome.jsx'
 
 const expeditionProjects = [
   {
@@ -208,13 +209,7 @@ export default function App() {
   }, [])
 
   return <div className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]">
-    <header className="hud-bar">
-      <span className="header-overline">A CATALOG OF SYSTEMS & EXPLORATION</span>
-      <a className="wordmark" href="#overview" onClick={(event) => { event.preventDefault(); resetAtlas() }} aria-label="Return to atlas overview"><span className="brand-seal">GO</span><span>GRANT OSTOL <small>· ATLAS</small></span></a>
-      <nav className="hud-nav" aria-label="Portfolio regions">
-        {sections.map((section, index) => <button key={section.id} type="button" onClick={() => selectSection(section.id)} aria-current={selectedId === section.id ? 'page' : undefined} className={`hud-link ${selectedId === section.id ? 'hud-link-active' : ''}`}><span>0{index + 1}</span><span className="hud-piece" aria-hidden="true">{section.icon}</span>{section.nav}</button>)}
-      </nav>
-    </header>
+    <AtlasHeader sections={sections} selectedId={selectedId} onSelect={selectSection} onReset={resetAtlas} />
 
     <main id="overview" className="scene-wrap">
       <div className="scene-caption"><h1>Charting a path through <em>ideas.</em></h1></div>
@@ -223,7 +218,7 @@ export default function App() {
         <div className="map-stamp" aria-hidden="true"><span>FIELD NOTES</span><strong>01</strong><small>MANILA · PH</small></div>
       </div>
       <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />
-      <div className="scene-footer"><span>CLICK A REGION, DRAG TO ROTATE THE ATLAS, OR SCROLL TO ZOOM</span><span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span></div>
+      <AtlasFooter />
     </main>
   </div>
 }
