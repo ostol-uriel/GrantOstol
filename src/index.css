@@ -352,20 +352,6 @@ button {
   text-align: right
 }
 
-.scene-footer {
-  display: flex;
-  width: min(1360px, calc(100vw - 64px));
-  margin-top: 28px;
-  justify-content: flex-end;
-  color: #9e927c;
-  font: 7px var(--font-mono);
-  letter-spacing: .11em
-}
-
-.scene-coordinates {
-  display: inline-block
-}
-
 .content-panel {
   position: absolute;
   z-index: 6;
@@ -1132,6 +1118,71 @@ button {
   box-shadow: 0 0 16px rgba(201, 166, 106, .34)
 }
 
+.portrait-dialog-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  pointer-events: none
+}
+
+.portrait-dialog {
+  position: absolute;
+  top: 50%;
+  left: clamp(16px, calc(50vw - 500px), 20vw);
+  width: min(340px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid rgba(218, 184, 120, .72);
+  background: linear-gradient(145deg, #39303a, #211e25);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, .54), inset 0 0 0 5px rgba(210, 187, 145, .045);
+  pointer-events: auto;
+  transform: translateY(-50%)
+}
+
+.portrait-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px
+}
+
+.portrait-dialog-header h2 {
+  margin: 7px 0 0;
+  color: #f2e8d5;
+  font: 500 26px/1.1 var(--font-display)
+}
+
+.portrait-image-frame {
+  display: grid;
+  height: min(44vh, 420px);
+  min-height: 300px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed rgba(218, 184, 120, .62);
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(201, 166, 106, .16), transparent 58%),
+    linear-gradient(135deg, rgba(240, 223, 188, .035), rgba(120, 150, 142, .07))
+}
+
+.portrait-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  transform: scale(1.35);
+  transform-origin: center 58%
+}
+
+.portrait-dialog-note {
+  margin: 14px 0 0;
+  color: #bfb29a;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center
+}
+
 @media(max-width:700px) {
   .hud-link {
     font-size: 10px;
@@ -1160,5 +1211,43 @@ button {
 
   .scene-footer span:first-child {
     font-size: 6px
+  }
+
+  .portrait-dialog-backdrop {
+    inset: 112px 0 calc(max(220px, 43vh) + 48px)
+  }
+
+  .portrait-dialog {
+    top: 0;
+    right: 16px;
+    bottom: 0;
+    left: 16px;
+    display: flex;
+    width: auto;
+    max-height: 100%;
+    flex-direction: column;
+    padding: 10px 12px;
+    transform: none
+  }
+
+  .portrait-dialog-header {
+    flex: 0 0 auto;
+    margin-bottom: 8px
+  }
+
+  .portrait-dialog-header h2 {
+    font-size: 20px
+  }
+
+  .portrait-image-frame {
+    min-height: 0;
+    flex: 1 1 auto;
+    height: auto
+  }
+
+  .portrait-dialog-note {
+    flex: 0 0 auto;
+    margin-top: 6px;
+    font-size: 10px
   }
 }

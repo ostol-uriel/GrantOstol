@@ -1,6 +1,6 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import AtlasScene from './AtlasScene.jsx'
-import { AtlasFooter, AtlasHeader } from './AtlasChrome.jsx'
+import { AtlasHeader } from './AtlasChrome.jsx'
 
 const expeditionProjects = [
   {
@@ -189,9 +189,56 @@ function ContentPanel({ section, project, onSelectProject, onBackToExpeditions, 
   </aside>
 }
 
+function PortraitDialog({ open, onClose }) {
+  const closeButtonRef = useRef(null)
+
+  useEffect(() => {
+    if (!open) return undefined
+
+    const previouslyFocused = document.activeElement
+    closeButtonRef.current?.focus()
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose()
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      if (previouslyFocused instanceof HTMLElement && document.contains(previouslyFocused)) {
+        previouslyFocused.focus()
+      }
+    }
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return <div className="portrait-dialog-backdrop">
+    <section
+      className="portrait-dialog"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="portrait-dialog-title"
+      aria-describedby="portrait-dialog-description"
+    >
+      <header className="portrait-dialog-header">
+        <div><span className="mini-label">MANILA · HOME PORT</span><h2 id="portrait-dialog-title">Grant Gabriell Ostol</h2></div>
+        <button ref={closeButtonRef} type="button" className="close-button" onClick={onClose} aria-label="Close portrait popup">×</button>
+      </header>
+      <div className="portrait-image-frame">
+        <img src="/grant-portrait.jpg" alt="Grant Ostol" />
+      </div>
+      <p id="portrait-dialog-description" className="portrait-dialog-note">Grant Ostol · Manila</p>
+    </section>
+  </div>
+}
+
 export default function App() {
   const [selectedId, setSelectedId] = useState(null)
   const [selectedProjectId, setSelectedProjectId] = useState(null)
+  const [portraitOpen, setPortraitOpen] = useState(false)
   const [mapWidth, setMapWidth] = useState(72)
   const [mapHeight, setMapHeight] = useState(92)
   const [mapControlsOpen, setMapControlsOpen] = useState(false)
@@ -208,16 +255,20 @@ export default function App() {
   const selectSection = useCallback((id) => {
     setSelectedProjectId(null)
     setSelectedId(id)
+    setPortraitOpen(id === 'manila')
   }, [])
   const selectProject = useCallback((id) => {
     setSelectedId('expeditions')
     setSelectedProjectId(id)
+    setPortraitOpen(false)
   }, [])
   const backToExpeditions = useCallback(() => setSelectedProjectId(null), [])
   const resetAtlas = useCallback(() => {
     setSelectedProjectId(null)
     setSelectedId(null)
+    setPortraitOpen(false)
   }, [])
+  const closePortrait = useCallback(() => setPortraitOpen(false), [])
 
   return <div
     className="app-shell min-h-screen overflow-hidden text-[#f0e7d5]"
@@ -273,7 +324,7 @@ export default function App() {
         </div>
       </div>
       <ContentPanel section={selected} project={selectedProject} onSelectProject={selectProject} onBackToExpeditions={backToExpeditions} visible={Boolean(selected)} onClose={resetAtlas} />
-      <AtlasFooter />
     </main>
+    <PortraitDialog open={portraitOpen} onClose={closePortrait} />
   </div>
 }
