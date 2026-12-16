@@ -36,7 +36,7 @@ export function AtlasHeader({ sections, selectedId, onSelect, onReset }) {
 export function AtlasFooter() {
   return (
     <div className="scene-footer">
-      <span>LAT 14.5995° N &nbsp; LONG 120.9842° E</span>
+      <span className="scene-coordinates">LAT 14.5995° N &nbsp; LONG 120.9842° E</span>
     </div>
   )
 }

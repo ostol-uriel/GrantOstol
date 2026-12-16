@@ -198,7 +198,7 @@ button {
   position: relative;
   isolation: isolate;
   width: min(var(--map-width), calc(100vw - 64px));
-  height: clamp(360px, var(--map-height), calc(100vh - 88px));
+  height: clamp(360px, var(--map-height), calc(100vh - 210px));
   min-height: 360px;
   flex: 0 0 auto;
   margin: 1px auto 2px;
@@ -355,10 +355,14 @@ button {
   display: flex;
   width: min(1360px, calc(100vw - 64px));
   margin-top: 28px;
-  justify-content: space-between;
+  justify-content: flex-end;
   color: #9e927c;
   font: 7px var(--font-mono);
   letter-spacing: .11em
+}
+
+.scene-coordinates {
+  display: inline-block
 }
 
 .content-panel {
@@ -658,10 +662,6 @@ button {
   .scene-footer {
     font-size: 6px;
     letter-spacing: .06em
-  }
-
-  .scene-footer span:last-child {
-    display: none
   }
 
   .content-panel {

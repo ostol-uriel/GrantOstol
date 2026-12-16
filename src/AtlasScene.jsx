@@ -26,14 +26,35 @@ function makeLandGeometry(points) {
   return new THREE.ExtrudeGeometry(shape, { depth: 0.19, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: 0.055, bevelThickness: 0.08, curveSegments: 3 })
 }
 
+function makeLandShapeGeometry(points) {
+  const shape = new THREE.Shape()
+  points.forEach(([x, z], index) => index ? shape.lineTo(x, -z) : shape.moveTo(x, -z))
+  shape.closePath()
+  return new THREE.ShapeGeometry(shape, 1)
+}
+
 function Landmass({ region, selected, onMapSelect }) {
   const geometry = useMemo(() => makeLandGeometry(region.points), [region])
+  const elevationLayers = useMemo(() => {
+    const cx = region.points.reduce((sum, p) => sum + p[0], 0) / region.points.length
+    const cz = region.points.reduce((sum, p) => sum + p[1], 0) / region.points.length
+    return [0.88, 0.72, 0.54].map((scale, index) => ({
+      height: 0.16 + index * 0.1,
+      geometry: makeLandShapeGeometry(region.points.map(([x, z]) => [
+        cx + (x - cx) * scale,
+        cz + (z - cz) * scale,
+      ])),
+    }))
+  }, [region])
   const contours = useMemo(() => {
     const cx = region.points.reduce((sum, p) => sum + p[0], 0) / region.points.length
     const cz = region.points.reduce((sum, p) => sum + p[1], 0) / region.points.length
     return [0.78, 0.56].map((scale) => region.points.map(([x,z]) => [cx + (x-cx)*scale, 0.285, cz + (z-cz)*scale]))
   }, [region])
-  useEffect(() => () => geometry.dispose(), [geometry])
+  useEffect(() => () => {
+    geometry.dispose()
+    elevationLayers.forEach(({ geometry: layerGeometry }) => layerGeometry.dispose())
+  }, [geometry, elevationLayers])
   return <group>
     <mesh geometry={geometry} position={[0, 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]} castShadow receiveShadow onClick={onMapSelect}>
       <meshStandardMaterial
@@ -44,6 +65,18 @@ function Landmass({ region, selected, onMapSelect }) {
         metalness={0.03}
       />
     </mesh>
+    {elevationLayers.map(({ height, geometry: layerGeometry }, index) => (
+      <mesh key={index} position={[0, height, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <primitive object={layerGeometry} attach="geometry" />
+        <meshStandardMaterial
+          color={selected ? '#dfbd78' : region.color}
+          roughness={0.92}
+          metalness={0.02}
+          transparent
+          opacity={0.78 - index * 0.12}
+        />
+      </mesh>
+    ))}
     {contours.map((points, i) => <Line key={i} points={points} color={selected ? '#f0d590' : region.contourColor} lineWidth={selected ? 1.1 : 0.7} transparent opacity={selected ? 0.92 : 0.68} />)}
   </group>
 }
@@ -51,11 +84,11 @@ function Landmass({ region, selected, onMapSelect }) {
 function MapGrid() {
   const lines = useMemo(() => {
     const paths = []
-    for (let z = -8; z <= 8; z += 2) paths.push([[-14.2, 0.205, z], [14.2, 0.205, z]])
-    for (let x = -14; x <= 14; x += 2) paths.push([[x, 0.205, -8.4], [x, 0.205, 8.4]])
+    for (let z = -8; z <= 8; z += 2) paths.push([[-14.2, 0.225, z], [14.2, 0.225, z]])
+    for (let x = -14; x <= 14; x += 2) paths.push([[x, 0.225, -8.4], [x, 0.225, 8.4]])
     return paths
   }, [])
-  return <>{lines.map((points, i) => <Line key={i} points={points} color="#9c8969" lineWidth={0.55} transparent opacity={0.28} raycast={() => null} />)}</>
+  return <>{lines.map((points, i) => <Line key={i} points={points} color="#c0a978" lineWidth={0.75} transparent opacity={0.48} depthWrite={false} raycast={() => null} />)}</>
 }
 
 function Routes() {
