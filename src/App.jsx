@@ -125,8 +125,8 @@ const sections = [
         <span className="mini-label">CONTACT CHANNELS</span>
         <div className="contact-links">
           <a href="mailto:your-email@example.com" aria-label="Email placeholder">Email <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/your-username" target="_blank" rel="noreferrer" aria-label="GitHub profile placeholder">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/your-profile" target="_blank" rel="noreferrer" aria-label="LinkedIn profile placeholder">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ostol-uriel" target="_blank" rel="noreferrer" aria-label="GitHub profile placeholder">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="www.linkedin.com/in/grant-ostol-6708b1247" target="_blank" rel="noreferrer" aria-label="LinkedIn profile placeholder">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <p className="section-note">These links are placeholders and can be replaced with your real contact details before publishing.</p>
