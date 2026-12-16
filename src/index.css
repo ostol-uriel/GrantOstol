@@ -1195,7 +1195,7 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center 54%;
-  transform: translateY(20px) scale(1.40);
+  transform: translate(-10px, 80px) scale(1.7);
   transform-origin: center 58%
 }
 
